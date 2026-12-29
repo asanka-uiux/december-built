@@ -1,0 +1,919 @@
+/* ============================================================
+   CUSTOM OFFSETS . THE CORRECT ORDER TO BUILD A TRUCK
+   December build . 2018 GMC Sierra 1500
+   Race Red standard on near black
+   Type: Bebas Neue / Oswald / Inter / Rajdhani
+   ============================================================ */
+
+/* ============================================================
+   1. Tokens (:root variables)
+   Spacing / type / button / container tokens come from
+   standards/design-tokens.md. The responsive ones (--section-py,
+   --gutter, --card-pad, --gap-stack, --container, --fs-*, --lh-*,
+   --btn-*) hold MOBILE values here and are redefined in the
+   tablet (768px) and desktop (1024px) queries below.
+   ============================================================ */
+:root{
+  --red:#CE1126; --red-hot:#FF2036; --red-deep:#8E0B19;
+  --ink:#0A0A0B; --panel:#111114; --panel-2:#17171C; --panel-3:#1E1E24;
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.06);
+  --white:#FFF; --text:#E7E7EA; --muted:#9A9AA4; --dim:#A3A3AA; --green:#5FD08A;
+  --r:4px; --navh:66px;
+
+  /* spacing scale, 4px base */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+  --space-5:24px; --space-6:32px; --space-7:48px; --space-8:64px; --space-9:96px;
+
+  /* layout (mobile values) */
+  --section-py:72px;             /* section padding, top and bottom (September build) */
+  --gutter:28px;                 /* container side gutter (September build) */
+  --card-pad:var(--space-4);     /* card padding */
+  --gap-stack:var(--space-4);    /* gap between stacked elements */
+  --container:1240px;            /* container max-width (September build) */
+  --wide:1520px;                 /* wide container for the parts section (September build) */
+
+  /* type scale (mobile values) */
+  /* display sizes, body size and leading match the September build; --fs-small keeps its 14px floor */
+  --fs-h1:clamp(2.8rem,13vw,3.4rem); --fs-h2:clamp(2.4rem,10.5vw,2.8rem); --fs-h3:1.65rem; --fs-body:17px; --fs-small:14px;
+  --lh-h1:.95; --lh-h2:.95; --lh-h3:1.1; --lh-body:1.65; --lh-small:1.5;
+
+  /* buttons (mobile values) */
+  --btn-h:48px; --btn-py:12px; --btn-px:20px; --btn-fs:16px; --btn-fw:600; --btn-r:8px;
+}
+
+/* ============================================================
+   2. Reset / base
+   ============================================================ */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--navh) + var(--space-4))}
+body{background:var(--ink);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:var(--fs-body);line-height:var(--lh-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+/* skip link (2.4.1): off-screen until it takes focus */
+.skip-link{position:absolute;left:var(--space-4);top:-100px;z-index:300;background:#FFF;color:#0A0A0B;padding:var(--space-3) var(--space-4);font-family:'Oswald',sans-serif;font-weight:600;font-size:var(--fs-small);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:var(--r)}
+.skip-link:focus{top:var(--space-3)}
+#main:focus{outline:none}
+
+/* visible keyboard focus (2.4.7): white ring, 19.8:1 on the ink background */
+:focus-visible{outline:2px solid #FFF;outline-offset:3px}
+/* these two sit inside a parent with overflow:hidden (.ycard, .clip), which would
+   clip an outset ring on three sides; draw the ring inside the edge instead (2.4.7) */
+.ycard__img:focus-visible,.clip__play:focus-visible{outline-offset:-4px}
+
+/* ============================================================
+   3. MOBILE (base styles, no media query)
+   ============================================================ */
+
+/* ---------- layout ---------- */
+.wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+
+.sec{padding:var(--section-py) 0;position:relative}
+
+/* ---------- type ---------- */
+.display{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;line-height:.87;letter-spacing:.012em;text-transform:uppercase;color:var(--white)}
+/* hero headline kept at its own deliberately large size (see report: Needs designer decision) */
+h1.display{font-size:var(--fs-h1);line-height:var(--lh-h1);text-shadow:0 3px 28px rgba(0,0,0,.55)}
+h1.display .l2{display:block;color:var(--red-hot)}
+h2.display{font-size:var(--fs-h2);line-height:var(--lh-h2)}
+
+.kicker--c{justify-content:center}
+.kicker--p::before{display:none}
+.lede{font-size:var(--fs-body);color:var(--muted);max-width:68ch}
+.section-lede{margin-top:var(--space-5)}
+.num{font-family:'Rajdhani',sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+.label{font-family:'Oswald',sans-serif;font-weight:500;font-size:var(--fs-small);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.red{color:var(--red-hot)}
+.tk{font-family:'Rajdhani',sans-serif;font-weight:700;background:rgba(206,17,38,.16);color:#FF858E;border:1px dashed rgba(255,32,54,.5);padding:0 var(--space-2);border-radius:3px;font-size:var(--fs-small);letter-spacing:.04em;white-space:nowrap;display:inline-block}
+
+/* ---------- buttons ---------- */
+/* One spec for every button-like control: height, padding, font size and weight, radius */
+.btn,.nav__cta{
+  min-height:var(--btn-h);padding:var(--btn-py) var(--btn-px);
+  font-size:var(--btn-fs);font-weight:var(--btn-fw);line-height:var(--lh-small);border-radius:var(--btn-r);
+  display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn{font-family:'Oswald',sans-serif;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;gap:var(--space-3);transition:all .2s}
+.btn--primary{background:var(--red);color:#fff}
+.btn--primary:hover{background:var(--red-hot);transform:translateY(-2px);box-shadow:0 10px 28px rgba(206,17,38,.3)}
+.btn--ghost{border:1px solid var(--line);color:var(--text)}
+.btn--ghost:hover{border-color:var(--red);color:#fff;background:rgba(206,17,38,.1)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:95;height:var(--navh);background:rgba(10,10,11,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-2)}
+.nav__in{max-width:var(--container);margin:0 auto;padding:0 20px;height:100%;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;flex:none;padding:var(--space-3) 0}
+.brand img{height:20px;width:auto}
+/* below 1100px the links live in a drawer that drops from the bar; the burger toggles .is-open on .nav (from the September build) */
+.nav__links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px 20px 14px;background:rgba(10,10,11,.97);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(0,0,0,.5)}
+.nav.is-open .nav__links{display:flex}
+.nav__links a{font-family:'Oswald',sans-serif;font-size:var(--fs-small);font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;white-space:nowrap;padding:14px 0;border-bottom:1px solid var(--line-2)}
+.nav__links a:hover,.nav__links a.on{color:var(--white)}
+/* the CTA keeps a 44px touch target but takes September's compact bar sizing */
+.nav__cta{font-family:'Oswald',sans-serif;letter-spacing:.12em;text-transform:uppercase;background:var(--red);color:#fff;text-decoration:none;white-space:nowrap;transition:background .2s;margin-left:auto}
+.nav .nav__cta{min-height:44px;padding:10px 14px;font-size:var(--fs-small);border-radius:var(--r)}
+.nav__cta:hover{background:var(--red-hot)}
+/* under 420px the CTA reads "Shop" so the burger still fits at 320px */
+.nav__cta-x{display:none}
+.nav__burger{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;margin-right:-10px;border-radius:var(--r);color:var(--text);transition:background .2s}
+.nav__burger:hover{background:rgba(255,255,255,.06)}
+.nav__burger svg{width:22px;height:22px;fill:currentColor}
+.nav__burger .ic-close,.nav.is-open .nav__burger .ic-menu{display:none}
+.nav.is-open .nav__burger .ic-close{display:block}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--red-hot);width:0}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(calc(100svh - var(--navh)),880px);display:flex;align-items:center;overflow:hidden;margin-top:var(--navh)}
+.hero__bg{position:absolute;inset:0;z-index:0}
+/* ready for the hero photo: on a phone crop, favour the truck over the trailer */
+.hero__bg img{width:100%;height:100%;object-fit:cover;object-position:44% 54%}
+/* The plate is bright smoke, and on a phone crop there is no dark left side
+   for the type to sit on, so the scrim carries the contrast instead. */
+.hero__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--ink) 2%,rgba(10,10,11,.80) 26%,rgba(10,10,11,.52) 58%,rgba(10,10,11,.24) 86%,rgba(10,10,11,.38) 100%)}
+.hero__in{position:relative;z-index:2;width:100%;padding:var(--space-7) 0}
+
+.hero__sub{margin-top:var(--space-4);max-width:58ch;font-size:var(--fs-body);color:#C9C9D1;text-shadow:0 1px 14px rgba(0,0,0,.8)}
+.hero__actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-5)}
+/* primary CTA in the hero is full width on mobile */
+.hero__actions .btn--primary{width:100%}
+
+/* ---------- jump band ---------- */
+.jump{background:var(--ink);border-bottom:1px solid var(--line-2)}
+.jump__in{max-width:var(--container);margin:0 auto;padding:var(--space-5) var(--gutter);display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);align-items:baseline;justify-content:flex-start}
+.jump__in a{font-family:'Bebas Neue',sans-serif;font-size:var(--fs-body);letter-spacing:.055em;color:var(--dim);text-decoration:none;transition:color .2s;line-height:var(--lh-h3);white-space:nowrap;padding:var(--space-3) 0}
+.jump__in a:hover,.jump__in a.on{color:var(--white)}
+
+/* ---------- financing banner ---------- */
+.bnpl{background:var(--ink);border-top:1px solid var(--line-2);padding-top:0}
+
+/* ---------- financing modal ---------- */
+
+/* ---------- parts ---------- */
+.parts{background:var(--ink)}
+
+.pgrid:empty{display:none}
+
+/* White backdrop product shots: the card shows the whole part on a light plate
+   instead of cropping into it. Add pcard__img--product to a card's image div. */
+
+/* price figure kept at its display size (see report: Needs designer decision) */
+
+/* carousel: on small screens the arrows drop below the grid */
+
+/* 44x44 hit area (2.5.5); padding is the hit area, background-clip keeps the 9px dot */
+
+/* ---------- video ---------- */
+.video{background:var(--panel);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.vidbox{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:var(--space-6);background:#000}
+.vidbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vidbox__ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-4);text-align:center;padding:var(--space-5)}
+.vidbox__ph > *{position:relative;z-index:2}
+.vidbox__label{color:var(--text)}
+.playmark{flex:none;width:78px;height:78px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center}
+.playmark::after{content:"";width:0;height:0;border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+
+/* ---------- story ---------- */
+.byline{font-family:'Oswald',sans-serif;font-size:var(--fs-small);font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:var(--space-4)}
+.prose{max-width:74ch;margin-top:var(--space-6)}
+.prose h3{font-family:'Bebas Neue',sans-serif;font-size:var(--fs-h3);color:var(--white);letter-spacing:.04em;margin:var(--space-6) 0 var(--space-3);line-height:var(--lh-h3)}
+.prose h3:first-child{margin-top:0}
+.prose p{margin-bottom:var(--space-4);color:var(--muted)}
+.prose p strong{color:var(--text);font-weight:600}
+.prose a{color:var(--red-hot);text-decoration:none;border-bottom:1px solid rgba(255,32,54,.4)}
+.prose a:hover{color:#fff;border-color:#fff}
+/* shop photo behind the build story, held well back so the prose still leads */
+#story{overflow:hidden}
+.story__bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.story__bg img{position:absolute;top:0;left:50%;transform:translateX(-50%);width:104%;height:auto;opacity:.52;display:block;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 38%,rgba(0,0,0,.45) 72%,transparent 96%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 38%,rgba(0,0,0,.45) 72%,transparent 96%)}
+.story__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink) 0%,rgba(10,10,11,.52) 16%,rgba(10,10,11,.62) 84%,var(--ink) 100%),linear-gradient(90deg,rgba(10,10,11,.78),rgba(10,10,11,.12) 64%)}
+#story .wrap{position:relative;z-index:2}
+
+/* ---------- faq ---------- */
+.faqsec{background:var(--panel);border-top:1px solid var(--line-2)}
+.faq{margin-top:var(--space-7);border-top:1px solid var(--line-2)}
+.q{border-bottom:1px solid var(--line-2)}
+.q__btn{width:100%;min-height:var(--btn-h);display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-5);text-align:left;padding:var(--space-5) 0}
+.q__t{font-family:'Oswald',sans-serif;font-weight:500;font-size:var(--fs-body);color:var(--white);line-height:var(--lh-h3)}
+.q__ic{flex:none;width:26px;height:26px;border:1px solid var(--line);border-radius:50%;position:relative;margin-top:2px;transition:background .2s,border-color .2s}
+.q__ic::before,.q__ic::after{content:"";position:absolute;left:50%;top:50%;background:var(--muted);transform:translate(-50%,-50%);transition:transform .28s ease,background .2s}
+.q__ic::before{width:11px;height:1.5px}
+.q__ic::after{width:1.5px;height:11px}
+.q__btn[aria-expanded="true"] .q__ic{background:var(--red);border-color:var(--red)}
+.q__btn[aria-expanded="true"] .q__ic::before,.q__btn[aria-expanded="true"] .q__ic::after{background:#fff}
+.q__btn[aria-expanded="true"] .q__ic::after{transform:translate(-50%,-50%) rotate(90deg)}
+.q__body{overflow:hidden;max-height:0;transition:max-height .38s cubic-bezier(.2,.7,.3,1)}
+.q__body p{padding:0 0 var(--space-5);max-width:74ch;color:var(--muted);font-size:var(--fs-body)}
+
+/* ---------- blogs ---------- */
+.blogs{background:var(--ink);border-top:1px solid var(--line-2)}
+.bgrid{display:grid;grid-template-columns:1fr;gap:var(--gap-stack);margin-top:var(--space-6)}
+.bcard{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel-2);text-decoration:none;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.bcard:hover{border-color:rgba(206,17,38,.5);transform:translateY(-3px)}
+.bcard__img{position:relative;aspect-ratio:8/5;background:#000;overflow:hidden}
+.bcard__img img{width:100%;height:100%;object-fit:cover;opacity:.82;transition:opacity .3s,transform .5s}
+.bcard:hover .bcard__img img{opacity:1;transform:scale(1.04)}
+.bcard__body{padding:var(--card-pad)}
+.bcard__cat{font-family:'Oswald',sans-serif;font-size:var(--fs-small);font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--red-hot)}
+.bcard__t{font-family:'Oswald',sans-serif;font-weight:600;font-size:var(--fs-body);color:var(--white);line-height:var(--lh-h3);margin:var(--space-2) 0 var(--space-3)}
+.bcard__m{font-size:var(--fs-small);color:var(--dim)}
+.blogs__more{margin-top:var(--space-6)}
+
+/* ---------- next step ---------- */
+.next{position:relative;overflow:hidden;text-align:center;background:var(--ink);padding-bottom:0}
+.next::before{content:"";position:absolute;inset:0;background:radial-gradient(760px 300px at 50% 0%,rgba(206,17,38,.18),transparent 70%)}
+.next__in{position:relative;z-index:2}
+.next .lede{margin:var(--space-5) auto 0}
+.next__lede{text-align:center}
+/* trust line kept at its display size (see report: Needs designer decision) */
+.trust{margin-top:var(--space-6);font-family:'Bebas Neue',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);color:var(--white);letter-spacing:.06em}
+.trust span{color:var(--red-hot)}
+.next__row{display:flex;gap:var(--space-3);justify-content:center;flex-wrap:wrap;margin-top:var(--space-6)}
+/* full bleed closing shot, sits between the CTA and the footer.
+   Narrow screens: a taller band crops in so the truck still reads. */
+.closer{position:relative;z-index:2;margin-top:var(--space-7);height:330px}
+.closer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block}
+.closer::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,var(--ink) 0%,rgba(10,10,11,.58) 20%,rgba(10,10,11,0) 52%,rgba(10,10,11,0) 66%,rgba(17,17,20,.94) 100%)}
+
+/* ---------- footer ---------- */
+
+/* ---------- the build order ----------
+   One step on screen at a time, cycled with the arrows or the rail, so
+   eleven steps cost ten clicks instead of eleven screens of scrolling. All
+   eleven stack in a single grid cell, which holds the box at the height of
+   the tallest one and keeps the page from jumping as you move through.
+   The rail reads as eleven numbers until desktop, where the labels show. */
+.meter{background:var(--panel);position:relative;overflow:hidden}
+.meter::before{content:"";position:absolute;top:0;left:0;right:0;height:380px;background:radial-gradient(1000px 380px at 26% 0%,rgba(206,17,38,.13),transparent 70%);pointer-events:none}
+.meter > *{position:relative;z-index:2}
+.stepper{margin-top:var(--space-6);display:flex;align-items:center;justify-content:space-between;
+  gap:var(--space-5);flex-wrap:wrap;padding-bottom:var(--space-4);border-bottom:1px solid var(--line-2)}
+.srail{display:flex;gap:var(--space-2);flex-wrap:wrap;min-width:0;flex:1 1 560px}
+.srail__b{display:flex;align-items:center;gap:var(--space-2);background:none;border:1px solid #6A6A72;
+  border-radius:var(--btn-r);min-height:var(--btn-h);padding:var(--btn-py) var(--btn-px);cursor:pointer;transition:all .22s;color:var(--text)} /* 2026-12-28 readability: label #E7E7EA 15.3:1, border 3:1+ (was --dim text, --line border) */
+.srail__b b{font-family:'Bebas Neue',sans-serif;font-size:var(--fs-body);line-height:1;letter-spacing:.03em;
+  color:#FF858E;transition:color .22s} /* number 8.1:1 (was --muted) */
+.srail__b span{display:none;font-family:'Oswald',sans-serif;font-weight:600;font-size:var(--fs-small);letter-spacing:.12em;
+  text-transform:uppercase;transition:color .22s;white-space:nowrap}
+.srail__b:hover{border-color:var(--red);color:#fff}
+.srail__b:hover b{color:#fff}
+.srail__b[aria-current="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.srail__b[aria-current="true"] b{color:#fff}
+
+.snav{display:flex;align-items:center;gap:var(--space-3);flex:none}
+.snav__now{font-family:'Bebas Neue',sans-serif;font-size:var(--fs-body);letter-spacing:.06em;color:var(--muted);line-height:1}
+.snav__now b{color:var(--red-hot)}
+.snav__now i{font-family:'Oswald',sans-serif;font-style:normal;font-weight:500;font-size:var(--fs-small);
+  letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:0 2px}
+.sarrow{width:var(--btn-h);height:var(--btn-h);border:1px solid var(--line);border-radius:var(--btn-r);background:var(--panel-2);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;color:var(--muted)}
+.sarrow svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sarrow:hover:not(:disabled){background:var(--red);border-color:var(--red);color:#fff}
+.sarrow:disabled{opacity:.3;cursor:default}
+
+.steps{display:grid;margin-top:var(--space-6);gap:var(--space-7)}
+.step{grid-area:1/1;display:grid;grid-template-columns:1fr;gap:var(--gap-stack);align-items:center;
+  opacity:0;visibility:hidden;transform:translateY(14px);
+  transition:opacity .4s ease,transform .45s cubic-bezier(.2,.75,.3,1),visibility .4s}
+.step.on{opacity:1;visibility:visible;transform:none}
+/* a hairline between steps, so the run reads as a sequence and not separate cards */
+.step + .step{border-top:1px solid var(--line-2);padding-top:var(--space-7)}
+
+.step__copy{position:relative;min-width:0}
+/* the numeral is the graphic that carries the order, so it leads the block
+   (decorative outline numeral kept at its own size, see report) */
+.step__n{display:block;pointer-events:none;user-select:none;
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(3.4rem,6.4vw,5.6rem);line-height:.82;letter-spacing:-.012em;
+  color:transparent;-webkit-text-stroke:2px rgba(255,32,54,.6);margin-bottom:var(--space-4)}
+.step__k{position:relative;z-index:1;display:flex;align-items:center;gap:var(--space-3);
+  font-family:'Oswald',sans-serif;font-weight:600;font-size:var(--fs-small);letter-spacing:.22em;
+  text-transform:uppercase;color:var(--red-hot)}
+.step__k i{display:none} /* eyebrow dash removed on request (2026-12-21) */
+.step__h{position:relative;z-index:1;font-family:'Bebas Neue',sans-serif;color:var(--white);
+  font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:.012em;margin-top:var(--space-4);text-wrap:balance}
+.step__h em{font-style:normal;color:var(--red-hot)}
+.step__p{position:relative;z-index:1;margin-top:var(--space-4);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--muted);max-width:46ch}
+.step__p + .step__p{margin-top:var(--space-3)}
+.step__p b{color:var(--text);font-weight:600}
+.step__brands{position:relative;z-index:1;margin-top:var(--space-5);padding-top:var(--space-4);border-top:1px solid var(--line-2);
+  font-family:'Oswald',sans-serif;font-weight:600;font-size:var(--fs-small);letter-spacing:.18em;
+  text-transform:uppercase;color:var(--dim)}
+
+/* the clip */
+.step__vis{position:relative;min-width:0}
+.clip{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:var(--r);
+  overflow:hidden;box-shadow:0 22px 54px rgba(0,0,0,.5)}
+/* .clip video / iframe and .clip--live are for the footage swap described in the HTML comments */
+.clip video,.clip iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
+.clip__tag{position:absolute;z-index:3;top:var(--space-3);left:var(--space-3);font-family:'Oswald',sans-serif;font-weight:600;
+  font-size:var(--fs-small);letter-spacing:.18em;text-transform:uppercase;background:var(--red);color:#fff;
+  padding:var(--space-1) var(--space-3);border-radius:var(--r)}
+/* the play control doubles as the poster, so a step with no clip yet still reads */
+.clip__play{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:var(--space-4);background:repeating-linear-gradient(118deg,#131317 0 12px,#17171C 12px 24px);
+  border:0;width:100%;cursor:pointer;transition:opacity .3s}
+.clip__play[hidden]{display:none}
+.clip--live .clip__play{background:rgba(10,10,11,.42)}
+.clip__play:hover{background:rgba(10,10,11,.3)}
+.clip--ph .clip__play{cursor:default}
+.clip__btn{width:66px;height:66px;border-radius:50%;background:var(--red);display:flex;align-items:center;
+  justify-content:center;box-shadow:0 12px 34px rgba(0,0,0,.55);transition:transform .25s,background .25s}
+.clip__play:hover .clip__btn{transform:scale(1.07);background:var(--red-hot)}
+.clip--ph .clip__btn{background:rgba(255,255,255,.07);box-shadow:none}
+.clip--ph .clip__play:hover .clip__btn{transform:none;background:rgba(255,255,255,.07)}
+.clip__btn::after{content:"";border-style:solid;border-width:13px 0 13px 21px;
+  border-color:transparent transparent transparent #fff;margin-left:5px}
+.clip--ph .clip__btn::after{border-left-color:rgba(255,255,255,.3)}
+.clip__lbl{font-family:'Oswald',sans-serif;font-weight:600;font-size:var(--fs-small);letter-spacing:.2em;
+  text-transform:uppercase;color:var(--muted)}
+.clip__cap{margin-top:var(--space-3);font-family:'Oswald',sans-serif;font-weight:500;font-size:var(--fs-small);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--dim);text-align:center}
+
+/* ---------- the year in builds ---------- */
+.year{background:var(--ink)}
+.ygrid{display:grid;grid-template-columns:1fr;gap:var(--gap-stack);margin-top:var(--space-6)}
+/* .ycard transition and hover lift live in section 6, after the reveal rules (see note there) */
+.ycard{border:1px solid var(--line);border-radius:var(--r);background:var(--panel-2);overflow:hidden;
+  display:flex;flex-direction:column}
+.ycard__img{position:relative;display:block;aspect-ratio:16/9;background:#000;overflow:hidden}
+.ycard__img img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .3s,transform .5s}
+.ycard:hover .ycard__img img{opacity:1;transform:scale(1.04)}
+.ycard__play{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;
+  background:rgba(206,17,38,.92);box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .25s}
+.ycard__play::after{content:"";position:absolute;left:21px;top:16px;border-style:solid;border-width:11px 0 11px 17px;
+  border-color:transparent transparent transparent #fff}
+.ycard:hover .ycard__play{transform:scale(1.08)}
+.ycard__mon{position:absolute;top:var(--space-3);left:var(--space-3);z-index:2;font-family:'Oswald',sans-serif;font-weight:600;
+  font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;background:rgba(10,10,11,.84);color:#fff;
+  border:1px solid var(--line);padding:var(--space-1) var(--space-3);border-radius:var(--r)}
+.ycard__body{padding:var(--card-pad);display:flex;flex-direction:column;flex:1}
+/* Year cards: the thumbnail is the main play target, so the action row stays small.
+   Sizes follow the September parts cards; buttons stay single-line at 40px tall. */
+.ycard__truck{font-family:'Oswald',sans-serif;font-weight:600;font-size:.63rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--red-hot)}
+.ycard__t{font-family:'Oswald',sans-serif;font-weight:600;font-size:1rem;color:var(--white);line-height:1.35;
+  margin:7px 0 0;min-height:2.7em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.ycard__acts{margin-top:auto;padding-top:16px;display:flex;align-items:center;gap:8px}
+.ycard__acts a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 14px;
+  font-family:'Oswald',sans-serif;font-size:.66rem;font-weight:600;letter-spacing:.14em;line-height:1;white-space:nowrap;
+  text-transform:uppercase;text-decoration:none;border-radius:var(--r);transition:all .2s}
+.ycard__acts .a1{flex:1;background:var(--red);color:#fff}
+.ycard__acts .a1:hover{background:var(--red-hot)}
+.ycard__acts .a2{flex:none;border:1px solid var(--line);color:var(--text)}
+.ycard__acts .a2::before{content:"";border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent currentColor}
+.ycard__acts .a2:hover{color:#fff;border-color:var(--red)}
+/* closing YouTube tile: same cell as a video card, whole tile is the link */
+.ycard--yt{text-decoration:none;min-height:260px;border-color:rgba(206,17,38,.45);
+  background:radial-gradient(120% 90% at 50% 0%,#8E0B19 0%,#3A060C 55%,var(--panel-2) 100%)}
+.ycard--yt:hover{border-color:var(--red-hot)}
+.ycard__yt-in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px 24px;text-align:center}
+.ycard__yt-logo{width:84px;height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45));transition:transform .25s}
+.ycard--yt:hover .ycard__yt-logo{transform:scale(1.08)}
+.ycard__yt-t{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,3vw,2.6rem);line-height:.95;letter-spacing:.012em;text-transform:uppercase;color:#fff}
+.ycard__yt-cta{font-family:'Oswald',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#FFD0D4}
+.ycard--yt:hover .ycard__yt-cta{color:#fff}
+/* no build page: a quiet note, not a button-shaped box */
+.ycard__none{flex:1;text-align:right;font-family:'Oswald',sans-serif;font-weight:500;font-size:.62rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--dim)}
+
+/* ---------- art placeholders ----------
+   Every photo slot on this page is a CSS placeholder until the shoot
+   lands. Swap the .ph block for an <img> and nothing else changes. */
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-2);text-align:center;padding:var(--space-4);
+  background:repeating-linear-gradient(118deg,#131317 0 12px,#17171C 12px 24px)}
+.ph b{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.3rem,3.4vw,2.3rem);color:var(--muted);letter-spacing:.06em;line-height:1}
+.ph em{font-family:'Oswald',sans-serif;font-style:normal;font-size:var(--fs-small);font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.hero__bg--ph{background:radial-gradient(1100px 620px at 32% 46%,rgba(206,17,38,.24),transparent 64%),repeating-linear-gradient(118deg,#121216 0 30px,#0D0D10 30px 60px),var(--ink)}
+.ph--hero{background:none}
+.ph--hero b{color:rgba(255,255,255,.14)}
+.story__ph{opacity:.5}
+
+/* ============================================================
+   4. TABLET  @media (min-width: 768px)
+   ============================================================ */
+@media (min-width: 768px){
+  :root{
+    --section-py:96px;
+    --card-pad:var(--space-5);
+    --gap-stack:var(--space-5);
+
+    --btn-px:24px;
+  }
+
+  .brand img{height:26px}
+
+  /* hero CTA is no longer full width */
+  .hero__actions .btn--primary{width:auto}
+  .hero__bg img{object-position:52% 52%}
+  .hero__bg::after{background:linear-gradient(to top,var(--ink) 2%,rgba(10,10,11,.62) 20%,rgba(10,10,11,.18) 46%,rgba(10,10,11,.08) 76%,rgba(10,10,11,.26) 100%),linear-gradient(to right,rgba(10,10,11,.72),rgba(10,10,11,.02) 58%)}
+
+  .closer{height:clamp(250px,26vw,620px)}
+
+  .ygrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ============================================================
+   5. DESKTOP @media (min-width: 1024px)
+   ============================================================ */
+@media (min-width: 1024px){
+  :root{
+
+    --btn-py:14px; --btn-px:28px;
+  }
+
+  /* wide box: the whole rig fits, so centre the plate */
+  .hero__bg img{object-position:50% 52%}
+
+  .jump__in{justify-content:space-between}
+
+  /* carousel: big arrows flanking a two by three grid */
+
+  .bgrid{grid-template-columns:repeat(3,1fr)}
+
+  .srail__b span{display:inline}
+
+  .closer{margin-top:var(--space-9)}
+  .stepper{margin-top:var(--space-7)}
+  .steps{margin-top:var(--space-7);gap:var(--space-9)}
+  .step + .step{padding-top:var(--space-9)}
+  .step{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:var(--space-7)}
+
+  .ygrid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:var(--space-7)}
+}
+
+/* ============================================================
+   6. Utilities / state classes
+   ============================================================ */
+
+/* reveal on scroll (JS adds .in) */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+/* In the original file the .ycard rules came after the reveal rules, so the
+   card's own transition and hover lift beat .rv / .rv.in. They sit here to keep
+   that cascade order (the pcard and bcard hover lifts are still overridden by
+   .rv.in, exactly as before). */
+.ycard{transition:border-color .25s,transform .25s}
+.ycard:hover{border-color:rgba(206,17,38,.5);transform:translateY(-3px)}
+
+/* with the script off every step simply stacks and reads */
+.no-js .steps{display:flex;flex-direction:column;gap:var(--space-7)}
+.no-js .step{opacity:1;visibility:visible;transform:none}
+.no-js .stepper{display:none}
+@media (min-width: 1024px){
+  .no-js .steps{gap:var(--space-9)}
+}
+
+/* short viewports: tighten the hero */
+@media (max-height:760px){
+  .hero__in{padding:var(--space-6) 0}
+  .hero__actions{margin-top:var(--space-4)}
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion:reduce){
+  
+  *{animation:none!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+  .step{transition:none;transform:none}
+}
+
+/* ============================================================
+   Eyebrows + parts section, ported verbatim from the September build
+   (2026-09_ram3500-show-vs-work/css/style.css) on 2026-12-21.
+   ============================================================ */
+.kicker{font-family:'Oswald',sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--red-hot);display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.kicker::before{content:none} /* eyebrow dash removed on request (2026-12-21); was a 32x2px red line */
+.stamp{font-family:'Oswald',sans-serif;font-size:.64rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--text);margin-bottom:16px;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.stamp b{color:var(--red-hot);font-weight:600}
+.ptabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;padding-bottom:26px;border-bottom:1px solid var(--line-2)}
+.ptab{font-family:'Oswald',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r);color:var(--muted);transition:all .2s}
+.ptab:hover{color:#fff;border-color:var(--red)}
+.ptab[aria-selected="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;min-width:0;order:1}
+.pcard{min-width:0;border:1px solid var(--line);border-radius:var(--r);background:var(--panel-2);display:flex;flex-direction:column;overflow:hidden;transition:border-color .25s,transform .25s}
+.pcard:hover{border-color:rgba(206,17,38,.5);transform:translateY(-3px)}
+.pcard__img{aspect-ratio:4/3;background:#000;overflow:hidden;position:relative}
+.pcard__img img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .3s,transform .5s}
+.pcard__img--product{background:#FFF}
+.pcard__img--product img{object-fit:contain;opacity:1;padding:8px}
+.pcard:hover .pcard__img--product img{transform:scale(1.03)}
+.pcard:hover .pcard__img img{opacity:1;transform:scale(1.04)}
+.pcard__flag{position:absolute;top:12px;left:12px;font-family:'Oswald',sans-serif;font-size:.58rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;background:var(--red);color:#fff;padding:5px 10px;border-radius:var(--r)}
+.pcard__body{padding:12px;display:flex;flex-direction:column;flex:1}
+.pcard__brand{font-family:'Oswald',sans-serif;font-size:.55rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--red-hot);min-height:1.1em}
+.pcard__t{font-family:'Oswald',sans-serif;font-weight:600;font-size:.86rem;color:var(--white);line-height:1.3;margin:6px 0 7px}
+.pcard__p{font-size:.76rem;color:var(--muted);line-height:1.5;flex:0 0 auto;max-height:6em;margin-bottom:auto;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
+.pcard__price--top{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-2)}
+.pcard__price em{font-family:'Rajdhani',sans-serif;font-style:normal;font-weight:600;font-size:.42em;color:var(--dim);letter-spacing:.08em;margin-left:6px;text-transform:uppercase}
+.pcard__price{font-family:'Bebas Neue',sans-serif;font-size:1.45rem;color:var(--white);letter-spacing:.02em;margin-top:10px;line-height:1}
+.pcard__ea{font-family:'Oswald',sans-serif;font-weight:500;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);vertical-align:middle;margin-left:3px}
+.pcard__acts{margin-top:16px;display:grid;gap:8px}
+.pcard__acts a{font-family:'Oswald',sans-serif;font-size:.56rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;text-align:center;padding:9px 4px;border-radius:var(--r);transition:all .2s}
+.pcard__acts .a1{background:var(--red);color:#fff}
+.pcard__acts .a1:hover{background:var(--red-hot)}
+.pcard__acts .a2{border:1px solid var(--line);color:var(--muted)}
+.pcard__acts .a2:hover{border-color:var(--red);color:#fff}
+.wrap--wide{max-width:var(--wide);padding:0 16px}
+.carousel{display:grid;grid-template-columns:1fr;gap:0;align-items:center;margin-top:34px;overflow-anchor:none}
+.carousel__arrow{height:52px;width:52px;border:1px solid var(--line);border-radius:6px;background:var(--panel-2);
+  color:var(--text);display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.carousel__arrow--prev{order:2;justify-self:start;margin-top:20px}
+.carousel__arrow--next{order:3;justify-self:end;margin-top:-52px}
+.carousel__arrow:hover:not(:disabled){border-color:var(--red);background:var(--red);color:#fff;transform:translateY(-2px);box-shadow:0 10px 26px rgba(206,17,38,.28)}
+.carousel__arrow:disabled{opacity:.22;cursor:default}
+.carousel__arrow[hidden]{display:none}
+.carousel__arrow.is-off{visibility:hidden}
+.carousel__arrow{transition-property:border-color,background,color,transform,box-shadow,opacity}
+.carousel__arrow svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pager{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:24px}
+.pager[hidden]{display:none}
+.pager__info{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.9rem;color:var(--muted);letter-spacing:.04em;white-space:nowrap}
+.pager__info b{color:var(--white)}
+.pager__dots{display:flex;gap:9px}
+.pager__dots button{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.16);transition:background .2s,transform .2s}
+.pager__dots button[aria-current="true"]{background:var(--red-hot);transform:scale(1.3)}
+.pager__dots button:hover{background:var(--muted)}
+.shopall{margin-top:38px}
+.pager__dots{gap:0}
+.pager__dots button{width:24px;height:24px;border-radius:50%;background:none;display:flex;align-items:center;justify-content:center;transform:none}
+.pager__dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:#6A6A72;transition:background .2s,transform .2s}
+.pager__dots button[aria-current="true"]{background:none;transform:none}
+.pager__dots button[aria-current="true"]::before{background:var(--red-hot);transform:scale(1.3)}
+.pager__dots button:hover{background:none}
+.pager__dots button:hover::before{background:var(--muted)}
+/* December-only additions: sale price and the full-width shop-all button at September size */
+.pcard__price s{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.42em;color:var(--dim);letter-spacing:.04em;margin-left:6px;text-decoration:line-through;text-decoration-thickness:1px}
+.shopall .btn{min-height:0;font-size:.78rem;padding:15px 28px;border-radius:var(--r);line-height:normal}
+.btn--wide{width:100%}
+/* stepper eyebrow at September kicker size */
+.step__k{font-size:.72rem}
+@media(min-width:621px){
+  .ptab{padding:11px 18px}
+  .wrap--wide{padding:0 34px}
+  .pgrid{gap:22px}
+  .pcard__img--product img{padding:14px}
+  .pcard__body{padding:20px}
+  .pcard__brand{font-size:.63rem}
+  .pcard__t{font-size:1rem;line-height:1.35;margin:7px 0 9px}
+  .pcard__p{font-size:.86rem;line-height:1.58;flex:1;max-height:none;margin-bottom:0;display:block;-webkit-line-clamp:unset;line-clamp:none;overflow:visible}
+  .pcard__price{font-size:1.85rem}
+  .pcard__acts a{font-size:.66rem;letter-spacing:.14em;padding:11px 8px}
+}
+@media(min-width:821px){
+  .carousel{grid-template-columns:64px 1fr 64px;gap:20px}
+  .carousel__arrow{height:96px;width:auto}
+  .carousel__arrow[hidden]{visibility:hidden;display:flex}
+  .carousel__arrow--prev,.carousel__arrow--next{order:0;justify-self:auto;margin-top:0}
+  .carousel.is-first{grid-template-columns:1fr 64px}
+  .carousel.is-first .carousel__arrow--prev{display:none}
+  .pgrid{order:0}
+}
+@media(min-width:961px){
+  .pgrid{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ============================================================
+   Footer, ported from the September build in source order
+   (2026-09_ram3500-show-vs-work/css/style.css) on 2026-12-21.
+   ============================================================ */
+.foot{border-top:1px solid var(--line-2);padding:56px 0 28px;background:var(--panel);text-align:center}
+.foot a{color:var(--muted);text-decoration:none}
+.foot a:hover{color:var(--red-hot)}
+.foot__top{display:grid;grid-template-columns:1fr;gap:40px}
+.foot__brand img{height:22px;width:auto;margin:0 auto}
+.foot__tag{margin:18px auto 0;font-size:.92rem;color:var(--muted);max-width:38ch}
+.foot__phone{display:inline-block;margin-top:16px;font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.04em;line-height:1;color:var(--white)}
+.foot__social{display:flex;gap:10px;margin-top:20px;justify-content:center}
+.foot__social a{width:42px;height:42px;border:1px solid var(--line);border-radius:var(--r);display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all .2s}
+.foot__social a:hover{color:#fff;border-color:var(--red);background:rgba(206,17,38,.12)}
+.foot__social svg{width:18px;height:18px;fill:currentColor}
+.foot__cols{display:grid;grid-template-columns:1fr 1fr;gap:30px 20px}
+.foot__col h3{font-family:'Oswald',sans-serif;font-weight:600;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--white);margin-bottom:14px}
+.foot__col ul{list-style:none}
+.foot__col li+li{margin-top:9px}
+.foot__col a{font-size:.9rem;color:var(--muted);transition:color .2s}
+.foot__col a:hover{color:var(--white)}
+.foot__legal{margin-top:44px;padding-top:22px;border-top:1px solid var(--line-2);display:flex;flex-direction:column;gap:14px}
+.foot small{color:var(--dim);font-size:.79rem;max-width:78ch;display:block;margin:0 auto}
+.foot__links{display:flex;flex-wrap:wrap;gap:8px 18px;flex:none;justify-content:center}
+.foot__links a{font-family:'Oswald',sans-serif;font-size:.66rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+@media(min-width:621px){
+  .foot{text-align:left}
+  .foot__brand img{margin:0}
+  .foot__tag{margin:18px 0 0}
+  .foot__social,.foot__links{justify-content:flex-start}
+  .foot small{margin:0}
+}
+@media(min-width:761px){
+  .foot__cols{grid-template-columns:repeat(4,1fr)}
+  .foot__legal{flex-direction:row;justify-content:space-between;align-items:flex-end;gap:24px}
+}
+@media(min-width:1041px){
+  .foot{padding:64px 0 32px}
+  .foot__top{grid-template-columns:minmax(0,1.1fr) minmax(0,2.5fr);gap:56px}
+}
+/* September hides the brand block and link columns: only the legal strip shows.
+   Undo: delete this block. The .foot__top markup is still in index.html. */
+.foot__top{display:none}
+.foot{padding:28px 0}
+.foot__legal{margin-top:0;padding-top:0;border-top:0}
+.foot__legal a[href^="tel:"]{white-space:nowrap}
+.foot,.foot small{text-align:center}
+.foot__legal{flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.foot small{margin:0 auto}
+.foot__links{justify-content:center}
+
+/* ============================================================
+   Financing banner + modal, ported from the LIVE F-350 page
+   (customwheeloffset.com/f350-build, f350-build.min.1.0.0.css) on 2026-12-21.
+   Pill text colour kept at #FF858E (contrast fix) instead of #ff6b76.
+   ============================================================ */
+.finbanner{margin-top:32px;border-radius:10px;padding:32px 16px 30px;text-align:center;position:relative;overflow:hidden;background:linear-gradient(165deg,#8e0b19,#6e0812 58%,#590610);border:1px solid rgba(255,255,255,.11);animation:finglow 3.4s ease-in-out 1}
+@keyframes finglow{0%,100%{box-shadow:0 0 0 0 rgba(206,17,38,.4),0 14px 44px rgba(0,0,0,.45)}50%{box-shadow:0 0 46px 9px rgba(255,32,54,.34),0 14px 44px rgba(0,0,0,.45)}}
+.finbanner::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(620px 210px at 50% 0,rgba(255,255,255,.09),transparent 70%)}
+.finbanner>*{position:relative;z-index:2}
+.finbanner__k{font-family:Oswald,sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:#ffc8cd}
+.finbanner__t{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.9rem,3.9vw,3rem);color:#fff;letter-spacing:.02em;line-height:1;margin:14px 0 12px}
+.finbanner__p{font-size:.97rem;color:#f1d2d6;max-width:62ch;margin:0 auto 26px}
+.finbanner__btn{font-family:Oswald,sans-serif;font-weight:600;font-size:min(.72rem,calc((100vw - 90px) / 22));letter-spacing:.06em;text-transform:uppercase;background:#fff;color:#0a0a0b;border-radius:6px;padding:16px 12px;width:100%;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .2s,box-shadow .2s,background .2s}
+.finbanner__btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.42);background:#f4f4f6}
+.finbanner__lenders{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:24px}
+.finbanner__label{flex-basis:100%;font-family:Oswald,sans-serif;font-size:.82rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.lender{display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:6px;height:40px;padding:0 16px}
+.lender img{height:20px;width:auto}
+.lender--katapult img{height:30px}
+.modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:24px}
+.modal.on{display:flex}
+.modal__scrim{position:absolute;inset:0;background:rgba(4,4,5,.82);backdrop-filter:blur(6px)}
+.modal__panel{position:relative;z-index:2;width:100%;max-width:940px;max-height:88vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:30px 22px 26px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.modal__x{position:absolute;top:14px;right:14px;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;color:var(--muted);font-size:1.15rem;line-height:1;transition:all .2s}
+.modal__x:hover{color:#fff;border-color:var(--red);background:rgba(206,17,38,.14)}
+.modal__k{font-family:Oswald,sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--red-hot)}
+.modal__t{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(1.9rem,3.3vw,2.6rem);color:var(--white);letter-spacing:.02em;line-height:1;margin:12px 0 10px}
+.modal__p{font-size:.94rem;color:var(--muted);max-width:70ch}
+.fin{display:grid;grid-template-columns:1fr;gap:18px;margin-top:26px}
+.fincard{border:1px solid var(--line);border-radius:var(--r);background:var(--panel-2);padding:26px;display:flex;flex-direction:column}
+.fincard__logo{display:flex;align-items:center;margin-bottom:20px}
+.fincard__logo .lender{height:52px;padding:0 20px}
+.fincard__logo .lender img{height:26px}
+.fincard__logo .lender--katapult img{height:34px}
+.fincard h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.6rem;color:var(--white);letter-spacing:.03em;margin:0 0 10px;line-height:1.02}
+.fincard p{font-size:.89rem;color:var(--muted);margin-bottom:20px;flex:1}
+.pill{align-self:flex-start;display:inline-block;font-family:Oswald,sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.17em;text-transform:uppercase;background:rgba(206,17,38,.16);color:#FF858E;padding:5px 11px;border-radius:99px;margin-bottom:12px}
+.finnote{margin-top:20px;font-size:.78rem;color:var(--dim)}
+@media(min-width:601px){
+  .finbanner{padding:44px 16px 38px}
+  .finbanner__lenders{flex-wrap:nowrap;gap:14px}
+  .finbanner__label{flex-basis:auto;margin-right:6px}
+}
+@media(min-width:761px){
+  .fin{grid-template-columns:1fr 1fr}
+  .modal__panel{padding:38px 38px 32px}
+}
+@media(min-width:768px){ /* mobile-first: the phone values above are the base, desktop restored here */
+  .finbanner{padding-left:40px;padding-right:40px}
+  .finbanner__btn{width:auto;white-space:normal;padding:17px 34px;letter-spacing:.13em;font-size:clamp(.72rem,1.02vw,.85rem)}
+  .pill{font-size:.6rem}
+  .finbanner__k{font-size:.66rem}
+  .modal__k{font-size:.64rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .finbanner{box-shadow:0 0 30px 4px rgba(255,32,54,.22),0 14px 44px rgba(0,0,0,.45)}
+}
+
+
+/* ============================================================
+   TRUCK EXPLORER (prototype, 2026-12-28) . Sierra photo + hotspots
+   Mobile first: dots only and tap-to-zoom. 1024px+: labels and leader lines, no zoom.
+   ============================================================ */
+.tp{background:var(--panel);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.tp__stage{position:relative;margin-top:32px;aspect-ratio:2/1;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  background:radial-gradient(70% 80% at 55% 60%,rgba(206,17,38,.10),transparent 70%),linear-gradient(180deg,#121216,#0B0B0D)}
+.tp__zoom{position:absolute;inset:0;transform-origin:0 0;transition:transform .6s cubic-bezier(.2,.7,.3,1);--iz:1}
+.tp__truck{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tp-ground{stroke:#2A2A31;stroke-width:2}
+.tp-shadow{fill:rgba(0,0,0,.55)}
+.tp-body{fill:url(#tpBody);stroke:#8A8A94;stroke-width:2.5;stroke-linejoin:round}
+.tp-line{fill:none;stroke:#4E4E57;stroke-width:2;stroke-linecap:round}
+.tp-glass{fill:#0A0A0D;stroke:#5A5A63;stroke-width:2}
+.tp-tire{fill:#0B0B0D;stroke:#8A8A94;stroke-width:2.5}
+.tp-rim{fill:#1C1C22;stroke:#A3A3AA;stroke-width:2}
+.tp-spoke{stroke:#5A5A63;stroke-width:3;stroke-linecap:round}
+.tp-hub{fill:#2A2A31;stroke:#A3A3AA;stroke-width:1.5}
+/* parts: quiet at rest, red when picked */
+.tp-part{transition:stroke .3s,fill .3s,opacity .3s}
+.tp-stroke{fill:none;stroke:#7A7A84;stroke-width:3;stroke-linecap:round}
+.tp-cut{stroke-dasharray:7 6}
+.tp-fill,.tp-fill rect,.tp-fill circle{fill:#2C2C34;stroke:#8A8A94;stroke-width:2}
+.tp-fill path{fill:none;stroke:#8A8A94;stroke-width:2}
+.tp-xray{fill:none;stroke:#5A5A63;stroke-width:3;stroke-dasharray:4 5}
+.tp-glow ellipse{fill:rgba(255,32,54,.0)}
+.tp-part.on.tp-stroke,.tp-part.on.tp-stroke path,.tp-part.on.tp-xray{stroke:var(--red-hot);stroke-dasharray:none}
+.tp-part.on.tp-fill,.tp-part.on.tp-fill rect,.tp-part.on.tp-fill circle{fill:rgba(255,32,54,.35);stroke:var(--red-hot)}
+.tp-part.on.tp-fill path{stroke:var(--red-hot)}
+.tp-part.on .tp-tire,.tp-part.on .tp-rim{stroke:var(--red-hot)}
+.tp-part.on.tp-glow ellipse{fill:rgba(255,32,54,.55);filter:blur(3px)}
+.tp-lead{stroke:rgba(255,255,255,.2);stroke-width:1.5;stroke-dasharray:3 4;fill:none;display:none}
+.tp-lead.on{stroke:var(--red-hot);stroke-dasharray:none}
+/* hotspots */
+.tp__dots{position:absolute;inset:0}
+.tp__dot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#0A0A0B;border:1.5px solid var(--red-hot);
+  color:#fff;font-family:'Bebas Neue',sans-serif;font-size:12px;line-height:1;letter-spacing:.02em;display:flex;align-items:center;justify-content:center;
+  transform:scale(var(--iz));transition:transform .6s cubic-bezier(.2,.7,.3,1),background .2s,box-shadow .2s;z-index:2}
+.tp__dot::before{content:"";position:absolute;inset:-6px;border-radius:50%} /* 34px tap area on phones: above the 24px WCAG 2.5.8 minimum, neighbours never cover each other */
+.tp__dot:hover{background:#2A0A0F}
+.tp__dot.on{background:var(--red);border-color:#fff;z-index:3;animation:tpPulse 1.8s ease-out infinite}
+@keyframes tpPulse{0%{box-shadow:0 0 0 0 rgba(255,32,54,.55)}100%{box-shadow:0 0 0 14px rgba(255,32,54,0)}}
+
+/* photo version: spotlight dims the truck except the picked part */
+.tp-dim{fill:rgba(8,8,10,.55);transition:opacity .4s}
+#tpHole,.tp-ring{transition:cx .5s cubic-bezier(.2,.7,.3,1),cy .5s cubic-bezier(.2,.7,.3,1),r .5s cubic-bezier(.2,.7,.3,1)}
+.tp-ring{fill:none;stroke:var(--red-hot);stroke-width:2;stroke-dasharray:5 6;opacity:.85}
+.tp__truck image{filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+@media (prefers-reduced-motion:reduce){ #tpHole,.tp-ring{transition:none} }
+.tp__labels{display:none}
+.tp__reset{position:absolute;top:10px;right:10px;z-index:4;font-family:'Oswald',sans-serif;font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:#fff;background:rgba(10,10,11,.85);border:1px solid #6A6A72;border-radius:99px;min-height:36px;padding:0 14px}
+.tp__reset:hover{border-color:var(--red)}
+.tp__hint{position:absolute;left:12px;bottom:10px;z-index:4;font-family:'Oswald',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);pointer-events:none;transition:opacity .3s}
+.tp__hint.off{opacity:0}
+/* detail card (layout from the 2026-12-28 whiteboard sketch):
+   left = label, heading, text, product box . right = clip with Previous / Next under it.
+   Mobile stacks: heading, clip, product, text, nav. */
+.tp__card{margin-top:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel-2);padding:22px 20px;
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "media" "shop" "body" "nav";gap:16px}
+.tp__head{grid-area:head}
+.tp__media{grid-area:media;min-width:0}
+.tp__shop{grid-area:shop;min-width:0}
+.tp__p{grid-area:body}
+.tp__nav{grid-area:nav}
+.tp__k{font-family:'Oswald',sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--red-hot)}
+.tp__h{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(1.8rem,3vw,2.4rem);line-height:.95;color:#fff;margin-top:8px}
+.tp__h em{font-style:normal;color:var(--red-hot)}
+.tp__p p{font-size:.95rem;color:var(--muted);line-height:1.6;max-width:70ch}
+.tp__p p+p{margin-top:12px}
+.tp__p p b{color:var(--text)}
+.tp__clip .clip__cap{display:none}
+.tp__yt .tp__ytimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8}
+.tp__yt .clip__play{background:linear-gradient(180deg,rgba(10,10,11,.15),rgba(10,10,11,.55))}
+.tp__yt .clip__play:hover{background:rgba(10,10,11,.25)}
+/* exact part: photo left, brand / name / price / buy right */
+.tp__buy{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;
+  border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:12px}
+.tp__buy[hidden],.tp__nobuy[hidden]{display:none}
+.tp__buyimg{width:96px;height:96px;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tp__buyimg img{width:100%;height:100%;object-fit:contain;padding:6px}
+.tp__buyinfo{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.tp__buybrand{font-family:'Oswald',sans-serif;font-weight:600;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#FF858E}
+.tp__buyname{font-size:.9rem;font-weight:600;color:var(--text);line-height:1.3;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tp__buyprice{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.03em;color:#fff;line-height:1;margin-top:6px}
+.tp__buyprice s,.tp__buyprice em{font-family:'Rajdhani',sans-serif;font-style:normal;font-weight:600;font-size:.5em;color:var(--dim);letter-spacing:.06em;margin-left:6px;text-transform:uppercase}
+.tp__buyprice s{text-decoration:line-through;text-decoration-thickness:1px}
+.tp__buyprice em{display:block;margin:5px 0 0;font-size:.48em}
+.tp__buybtn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin-top:10px;padding:0 18px;border-radius:var(--r);background:var(--red);color:#fff;text-decoration:none;
+  font-family:'Oswald',sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;transition:background .2s}
+.tp__buybtn:hover{background:var(--red-hot)}
+.tp__nobuy{font-size:.85rem;color:var(--muted);border:1px dashed var(--line);border-radius:var(--r);padding:12px 14px}
+.tp__nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tp__btn{font-family:'Oswald',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;min-height:42px;padding:0 16px;border-radius:var(--r);transition:all .2s}
+.tp__btn{border:1px solid #6A6A72;color:var(--text)}
+.tp__btn:hover:not(:disabled){border-color:var(--red);color:#fff}
+.tp__btn:disabled{opacity:.35;cursor:default}
+@media (min-width:1024px){
+  .tp__stage{aspect-ratio:auto;height:auto;padding-top:50%}
+  .tp__dot{width:28px;height:28px;margin:-14px 0 0 -14px;font-size:15px;border-width:2px}
+  .tp__dot::before{inset:-9px} /* 46px tap target */
+  .tp__labels{display:block;position:absolute;inset:0;pointer-events:none}
+  .tp-lead{display:inline}
+  .tp__lbl{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+    font-family:'Oswald',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text);
+    background:rgba(10,10,11,.88);border:1px solid #4E4E57;border-radius:99px;padding:6px 12px;cursor:pointer;transition:all .2s}
+  .tp__lbl b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:.95rem;letter-spacing:.03em;color:#FF858E}
+  .tp__lbl:hover{border-color:var(--red);color:#fff}
+  .tp__lbl.on{background:var(--red);border-color:var(--red);color:#fff}
+  .tp__lbl.on b{color:#fff}
+  .tp__hint,.tp__reset{display:none}
+  .tp__buy{grid-template-columns:120px minmax(0,1fr)}
+  .tp__buyimg{width:120px;height:120px}
+}
+@media (min-width:1200px){ /* two-column card: text + product left, bigger clip right */
+  .tp__card{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-areas:"head media" "body media" "shop media" "shop nav";
+    grid-template-rows:auto auto 1fr auto;column-gap:40px;row-gap:18px;padding:30px 34px}
+  /* the clip fills the right column down to Previous / Next, which line up with the bottom of the product box */
+  .tp__media{display:flex;flex-direction:column}
+  .tp__clip{flex:1;display:flex;flex-direction:column}
+  .tp__clip .step__vis,.tp__clip .clip{flex:1}
+  .tp__clip .clip{aspect-ratio:auto;min-height:260px}
+}
+@media (prefers-reduced-motion:reduce){ .tp__zoom,.tp__dot{transition:none} .tp__dot.on{animation:none} }
+
+/* September build breakpoints for the nav and display type */
+@media (min-width: 621px){
+  :root{--fs-h1:clamp(2.4rem,5.6vw,5rem); --fs-h2:clamp(2.1rem,4.4vw,3.6rem); --lh-h1:.87; --lh-h2:.87}
+}
+@media (min-width: 420px){
+  .nav__cta-x{display:inline;white-space:pre} /* pre keeps the leading space inside the flex button */
+}
+@media (min-width: 761px){
+  .nav__in{padding:0 var(--gutter);gap:24px}
+  .nav .nav__cta{padding:11px 19px;letter-spacing:.15em}
+}
+/* 1100px, not September's 1041px: this bar carries seven links */
+@media (min-width: 1100px){
+  .nav__links{display:flex;position:static;flex-direction:row;gap:20px;padding:0;background:none;border-bottom:0;box-shadow:none;margin-left:auto}
+  .nav__links a{padding:var(--space-3) 0;border-bottom:0}
+  .nav__cta{margin-left:0}
+  .nav__burger{display:none}
+}
+
+/* Jump nav hidden on request (2026-12-21). Delete this rule to bring it back. */
+.jump{display:none}
+
+/* ============================================================
+   PHONE PASS (2026-12-29) . phones only, below 768px.
+   Kept as one max-width block at the very end so desktop and tablet render
+   exactly as before. Undo: delete this block and the SWIPE ROWS code in script.js.
+   ============================================================ */
+.swipe-count{display:none}
+@media (max-width:767px){
+  /* spacing: tighter sections, no empty band under the hero copy */
+  :root{--section-py:56px;--gutter:16px} /* 16px side margin on phones */
+  .nav__in{padding:0 16px}
+  /* hero fills the screen under the nav (svh = the height with the browser bars showing, so nothing jumps) */
+  .hero{min-height:calc(100vh - var(--navh));min-height:calc(100svh - var(--navh))}
+  .hero__in{padding:var(--space-6) 0}
+
+  /* main buttons span the screen; stacked pairs sit 12px apart */
+  .hero__actions,.next__row{flex-direction:column;gap:var(--space-3)}
+  .hero__actions .btn,.next__row .btn,.blogs__more .btn{width:100%}
+  .next__row .btn{min-height:56px}
+
+  /* video gallery + blog cards: one swipe row, next card peeking in */
+  .ygrid,.bgrid{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+    margin-left:calc(var(--gutter) * -1);margin-right:calc(var(--gutter) * -1);padding:0 var(--gutter) 6px;scroll-padding:0 var(--gutter);
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .ygrid::-webkit-scrollbar,.bgrid::-webkit-scrollbar{display:none}
+  .ygrid>*,.bgrid>*{flex:0 0 85%;scroll-snap-align:start;min-width:0}
+  .ygrid>.ycard--yt{min-height:0}
+  .swipe-count{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;
+    font-family:'Oswald',sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .swipe-count b{color:#fff;font-weight:600}
+  .swipe-count__bar{flex:1;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+  .swipe-count__bar i{display:block;height:100%;width:var(--p,10%);background:var(--red-hot);transition:width .25s}
+
+  /* explorer: the hint moves to the top corner, off the truck */
+  .tp__hint{bottom:auto;top:10px}
+  .tp__btn{min-height:48px}
+
+  /* build order: step numbers in two even rows of six, arrows + counter spread full width, no dead space above the clip */
+  .stepper{flex-direction:column;align-items:stretch;gap:var(--space-4)}
+  .srail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;flex:none;width:100%}
+  .srail__b{justify-content:center;padding:0;min-height:48px}
+  .snav{justify-content:space-between;width:100%}
+  .step__n{font-size:2.6rem;margin-bottom:var(--space-3)}
+  .step{gap:var(--space-5);align-items:start}
+  /* only the open step takes up room, so a short step has no empty band around it (the no-script page still stacks them all) */
+  html:not(.no-js) .step:not(.on){display:none}
+
+  /* parts: 44px+ tap targets, filter tabs too; a touch more readable */
+  .ptab{min-height:44px;display:inline-flex;align-items:center}
+  .pcard__acts a{min-height:44px;display:flex;align-items:center;justify-content:center;font-size:.62rem;padding:0 4px}
+  .pcard__p{font-size:.8rem}
+
+  /* video cards: 44px buttons */
+  .ycard__acts a{min-height:44px}
+
+  /* footer links: full-height tap targets */
+  .foot__links{gap:0 6px}
+  .foot__links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px}
+}
+/* BUTTON STANDARD on phones (2026-12-29)
+   Main calls to action: 52px tall, full width, 15px label on one line.
+   Card + secondary buttons: 44px+ tall (Apple HIG / WCAG 2.5.5), labels 12px+, 8px+ between targets. */
+@media (max-width:767px){
+  .hero__actions .btn,.next__row .btn,.blogs__more .btn,.shopall .btn,.finbanner__btn,.tp__buybtn{
+    width:100%;min-height:52px;padding:0 16px;font-size:15px;letter-spacing:.1em;line-height:1.2;border-radius:var(--r)}
+  .next__row .btn{letter-spacing:.06em}
+  .finbanner__btn{white-space:normal;text-align:center;font-size:14px;letter-spacing:.06em;padding:8px 16px}
+  .tp__buybtn{margin-top:12px}
+  .pcard__acts a{font-size:12px;letter-spacing:.06em}
+  .ycard__acts a{font-size:12px}
+  .ptab{font-size:12.5px}
+  .tp__btn{font-size:13px}
+  .tp__reset{min-height:44px;font-size:12px}
+  .foot__links a{font-size:12px}
+  /* parts arrows: one row under the grid. Both arrows = two halves side by side;
+     page 1 shows only next and the last page only previous, each full width */
+  .carousel{grid-template-columns:1fr 1fr;column-gap:12px}
+  .carousel > .pgrid{grid-column:1 / -1}
+  .carousel__arrow,.carousel__arrow--prev,.carousel__arrow--next{width:100%;height:52px;justify-self:stretch;margin-top:20px}
+  .carousel__arrow--prev{grid-column:1}
+  .carousel__arrow--next{grid-column:2}
+  .carousel.is-first .carousel__arrow--prev,.carousel.is-last .carousel__arrow--next{display:none}
+  .carousel.is-first .carousel__arrow--next,.carousel.is-last .carousel__arrow--prev{grid-column:1 / -1}
+}
+@media (max-width:767px) and (prefers-reduced-motion:reduce){ .swipe-count__bar i{transition:none} }

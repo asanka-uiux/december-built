@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Correct Order to Build a Truck | Custom Offsets</title>
+<meta name="description" content="We built a 2018 GMC Sierra 1500 in the order you should build yours, four steps start to finish, so your truck never looks half done and you never buy the same part twice.">
+<meta property="og:title" content="The Correct Order to Build a Truck | Custom Offsets">
+<meta property="og:description" content="Four steps on a 2018 GMC Sierra 1500, in the order that keeps you from buying the same part twice.">
+<meta property="og:image" content="images/og-share.jpg">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav">
+  <div class="nav__in">
+    <a class="brand" href="#top"><img src="images/logo.png" alt="Custom Offsets"></a>
+    <nav class="nav__links" id="navLinks" aria-label="Main navigation">
+      <a href="#explore">The Build Order</a>
+      <a href="#bnpl">Buy Now, Pay Later</a>
+      <a href="#parts">Parts</a>
+      <a href="#watch">Watch</a>
+      <a href="#story">Story</a>
+      <a href="#year">The Year</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="nav__cta" href="#parts" aria-label="Shop the Build">Shop<span class="nav__cta-x"> the Build</span></a>
+    <button class="nav__burger" type="button" id="navBurger" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <svg class="ic-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(-3.0 -3.0) scale(0.416667)"><path d="M56 48c2.209 0 4 1.791 4 4 0 2.209-1.791 4-4 4-1.202 0-38.798 0-40 0-2.209 0-4-1.791-4-4 0-2.209 1.791-4 4-4C17.202 48 54.798 48 56 48zM56 32c2.209 0 4 1.791 4 4 0 2.209-1.791 4-4 4-1.202 0-38.798 0-40 0-2.209 0-4-1.791-4-4 0-2.209 1.791-4 4-4C17.202 32 54.798 32 56 32zM56 16c2.209 0 4 1.791 4 4 0 2.209-1.791 4-4 4-1.202 0-38.798 0-40 0-2.209 0-4-1.791-4-4 0-2.209 1.791-4 4-4C17.202 16 54.798 16 56 16z"/></g></svg>
+      <svg class="ic-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(-1.333 -1.3331) scale(0.208329)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2697 16.2773L111.999 112.001" stroke="currentColor" stroke-width="15" stroke-linecap="round"/><path d="M16 111.723L111.729 15.9991" stroke="currentColor" stroke-width="15" stroke-linecap="round"/></g></svg>
+    </button>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ===================== HERO =====================
+     ART: swap .hero__bg--ph for <img src="images/hero-sierra.jpg">.
+     Wants a wide landscape plate, roughly 4000x1250, truck centered. -->
+<header class="hero" id="top">
+  <div class="hero__bg hero__bg--ph">
+    <div class="ph ph--hero" aria-hidden="true"><b>Hero photo</b><em>TK . the finished Sierra, wide plate</em></div>
+  </div>
+  <div class="hero__in">
+    <div class="wrap">
+      <div class="stamp">Build Feature <b>.</b> 2018 GMC Sierra 1500</div>
+      <h1 class="display">Build it in the<span class="l2">right order.</span></h1>
+      <p class="hero__sub">
+        Nobody buys every part they want all at once. So the order matters: what to buy first, what can wait,
+        and what you will end up reselling because you got excited and jumped the gun. We took a stock
+        2018 GMC Sierra 1500 and built it in the order you should build yours, so it never spent a weekend
+        looking half finished.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#explore">See the build order</a>
+        <a class="btn btn--ghost" href="#parts">See every part</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== JUMP BAND ===================== -->
+<nav class="jump" aria-label="Page sections">
+  <div class="jump__in">
+    <a href="#explore">The Build Order</a>
+    <a href="#parts">Full Parts List</a>
+    <a href="#watch">Watch It Now</a>
+    <a href="#story">The Build Story</a>
+    <a href="#year">The Year in Builds</a>
+  </div>
+</nav>
+
+<!-- ===================== THE BUILD ORDER ===================== -->
+<!-- Hidden to match Figma (2026-12-29); kept in the DOM because the truck explorer reads its card copy from #steps .step -->
+<section class="sec meter" id="order" hidden>
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Eleven steps, one Sierra</div>
+      <h2 class="display">Eleven steps.<br><span class="red">In this order.</span></h2>
+      <p class="lede section-lede">
+        The order the Sierra actually went through, one step at a time. Use the arrows to move through the
+        run. Each step says what the job is, how it works and why it sits where it does.
+      </p>
+    </div>
+
+    <div class="stepper rv" id="stepper">
+      <div class="srail" role="group" aria-label="Build steps">
+        <button class="srail__b" type="button" data-go="0" aria-label="01 Trimming" aria-current="true"><b>01</b><span>Trimming</span></button>
+        <button class="srail__b" type="button" data-go="1" aria-label="02 Wheels &amp; Tires"><b>02</b><span>Wheels &amp; Tires</span></button>
+        <button class="srail__b" type="button" data-go="2" aria-label="03 Tuner"><b>03</b><span>Tuner</span></button>
+        <button class="srail__b" type="button" data-go="3" aria-label="04 Exhaust"><b>04</b><span>Exhaust</span></button>
+        <button class="srail__b" type="button" data-go="4" aria-label="05 Intake"><b>05</b><span>Intake</span></button>
+        <button class="srail__b" type="button" data-go="5" aria-label="06 Lights"><b>06</b><span>Lights</span></button>
+        <button class="srail__b" type="button" data-go="6" aria-label="07 Steps"><b>07</b><span>Steps</span></button>
+        <button class="srail__b" type="button" data-go="7" aria-label="08 Tonneau Cover"><b>08</b><span>Tonneau Cover</span></button>
+        <button class="srail__b" type="button" data-go="8" aria-label="09 Hitch"><b>09</b><span>Hitch</span></button>
+        <button class="srail__b" type="button" data-go="9" aria-label="10 Lift &amp; Spacers"><b>10</b><span>Lift &amp; Spacers</span></button>
+        <button class="srail__b" type="button" data-go="10" aria-label="11 Rock Lights"><b>11</b><span>Rock Lights</span></button>
+      </div>
+      <div class="snav">
+        <button class="sarrow" type="button" id="sPrev" aria-label="Previous step" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <span class="snav__now"><b id="sNow">01</b> <i>of</i> 11</span>
+        <button class="sarrow" type="button" id="sNext" aria-label="Next step">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="steps" id="steps">
+      <article class="step" data-i="0">
+        <div class="step__copy">
+          <span class="step__n" aria-hidden="true">01</span>
+          <div class="step__k"><i aria-hidden="true"></i>Step one . Trimming</div>
+          <h3 class="step__h">Trim for the tire <em>before it goes on.</em></h3>
+          <p class="step__p">Trimming means cutting back the plastic and the inner fender liner that a taller, wider tire will hit when the wheel is turned all the way or the suspension is loaded. On a Sierra 1500 that is usually the leading edge of the front wheel well, the liner behind it and the lower air dam.</p>
+          <p class="step__p"><b>Why it goes first.</b> Mock up one wheel and tire, turn the steering lock to lock, load the suspension and mark everything that touches. You cut once, while the panels are still easy to reach, instead of working around a finished truck.</p>
+          <div class="step__brands">TK_BRANDS_01</div>
+        </div>
+        <div class="step__vis">
+          <!-- CLIP . swap the placeholder for either of these and nothing else changes:
+               a file   <video class="clip__v" playsinline preload="none" poster="images/step-01-poster.jpg"><source src="video/step-01.mp4" type="video/mp4"></video>
+               a YouTube clip  <iframe src="https://www.youtube.com/embed/ID?start=00&amp;end=00" title="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+               With a <video> in place, add clip--live to .clip and the play button sits over it. -->
+          <div class="clip clip--ph">
+            <span class="clip__tag">Step 01</span>
+            <button class="clip__play" type="button" disabled>
+              <span class="clip__btn" aria-hidden="true"></span>
+              <span class="clip__lbl">Clip TK</span>
+            </button>
+          </div>
+          <div class="clip__cap">TK . mock up, mark and cut</div>
+        </div>
+      </article>
+      <article class="step" data-i="1">
+        <div class="step__copy">
+          <span class="step__n" aria-hidden="true">02</span>
+          <div class="step__k"><i aria-hidden="true"></i>Step two . Wheels &amp; Tires</div>
+          <h3 class="step__h">Pick the tire size first, <em>then the wheel.</em></h3>
+          <p class="step__p">Tire size decides how much room you need. Wheel width and offset decide where that tire sits in the well. Backspacing is the measurement from the mounting face to the back of the wheel, and offset is the same idea written from the centreline, so a negative offset pushes the tire out.</p>
+          <p class="step__p"><b>Why it goes here.</b> This is the change that does the most to how the truck looks, and everything after it gets fitted around the new tire size. Settle it early and nothing later has to come back off.</p>
+          <div class="step__brands">TK_BRANDS_02</div>
+        </div>
+        <div class="step__vis">
+          <!-- CLIP . swap the placeholder for either of these and nothing else changes:
+               a file   <video class="clip__v" playsinline preload="none" poster="images/step-02-poster.jpg"><source src="video/step-02.mp4" type="video/mp4"></video>
+               a YouTube clip  <iframe src="https://www.youtube.com/embed/ID?start=00&amp;end=00" title="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+               With a <video> in place, add clip--live to .clip and the play button sits over it. -->
+          <div class="clip clip--ph">
+            <span class="clip__tag">Step 02</span>
+            <button class="clip__play" type="button" disabled>
+              <span class="clip__btn" aria-hidden="true"></span>
+              <span class="clip__lbl">Clip TK</span>
+            </button>
+          </div>
+          <div class="clip__cap">TK . fitment and the first drive</div>
+        </div>
+      </article>
+      <article class="step" data-i="2">
+        <div class="step__copy">
+          <span class="step__n" aria-hidden="true">03</span>
+          <div class="step__k"><i aria-hidden="true"></i>Step three . Tuner</div>
+          <h3 class="step__h">Tell the truck <em>what size tire it has.</em></h3>
+          <p class="step__p">The factory computer works out speed and distance by counting wheel revolutions. A 33 inch tire covers more ground per turn than the stock one, so the speedometer reads slow, the odometer under-counts the miles and the transmission shifts at the wrong points.</p>
+          <p class="step__p"><b>Why it goes here.</b> A tuner corrects the tire size in the computer, so every mile after this one is measured right. The same unit reads live engine data, which is worth having in front of you before anything else changes.</p>
+          <div class="step__brands">TK_BRANDS_03</div>
+        </div>
+        <div class="step__vis">
+          <!-- CLIP . swap the placeholder for either of these and nothing else changes:
+               a file   <video class="clip__v" playsinline preload="none" poster="images/step-03-poster.jpg"><source src="video/step-03.mp4" type="video/mp4"></video>
+               a YouTube clip  <iframe src="https://www.youtube.com/embed/ID?start=00&amp;end=00" title="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+               With a <video> in place, add clip--live to .clip and the play button sits over it. -->
+          <div class="clip clip--ph">
+            <span class="clip__tag">Step 03</span>
+            <button class="clip__play" type="button" disabled>
+              <span class="clip__btn" aria-hidden="true"></span>
+              <span class="clip__lbl">Clip TK</span>
+            </button>
+          </div>
+          <div class="clip__cap">TK . plugging in and correcting tire size</div>
+        </div>
+      </article>
+      <article class="step" data-i="3">
+        <div class="step__copy">
+          <span class="step__n" aria-hidden="true">04</span>
+          <div class="step__k"><i aria-hidden="true"></i>Step four . Exhaust</div>
+          <h3 class="step__h">Open up <em>the way out.</em></h3>
+          <p class="step__p">A cat-back replaces everything behind the catalytic converter with larger diameter pipe and a freer flowing muffler, so spent gas leaves with less restriction. The converter stays where it is, which is what keeps the truck legal to drive on the road.</p>
+          <p class="step__p"><b>Why it goes here.</b> Exhaust before intake is the usual order, because getting air out of the engine is what makes room for more air going in. It is also a bolt-on job, so it can happen while the truck is already up on stands.</p>
+          <div class="step__brands">TK_BRANDS_04</div>
+        </div>
+        <div class="step__vis">
+          <!-- CLIP . swap the placeholder for either of these and nothing else changes:
+               a file   <video class="clip__v" playsinline preload="none" poster="images/step-04-poster.jpg"><source src="video/step-04.mp4" type="video/mp4"></video>
+               a YouTube clip  <iframe src="https://www.youtube.com/embed/ID?start=00&amp;end=00" title="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+               With a <video> in place, add clip--live to .clip and the play button sits over it. -->
+          <div class="clip clip--ph">
+            <span class="clip__tag">Step 04</span>
+            <button class="clip__play" type="button" disabled>
+              <span class="clip__btn" aria-hidden="true"></span>
+              <span class="clip__lbl">Clip TK</span>
+            </button>
+          </div>
+          <div class="clip__cap">TK . the cat-back going on</div>
+        </div>
+      </article>
+      <article class="step" data-i="4">
+        <div class="step__copy">
+          <span class="step__n" aria-hidden="true">05</span>
+          <div class="step__k"><i aria-hidden="true"></i>Step five . Intake</div>
+          <h3 class="step__h">Then give it <em>cleaner air in.</em></h3>
+          <p class="step__p">A cold air intake swaps the restrictive factory airbox and tubing for a larger filter and a smoother path into the throttle body. The heat shield is the part that matters most: it keeps the filter breathing air from outside the engine bay instead of hot air off the radiator.</p>
+          <p class="step__p"><b>Why it goes here.</b> Intake and exhaust work as a pair. On its own an intake changes less than people expect, but after a cat-back it finishes the job, and doing them back to back means one tune covers both.</p>
+          <div class="step__brands">TK_BRANDS_05</div>
+        </div>
+        <div class="step__vis">
+          <!-- CLIP . swap the placeholder for either of these and nothing else changes:
+               a file   <video class="clip__v" playsinline preload="none" poster="images/step-05-poster.jpg"><source src="video/step-05.mp4" type="video/mp4"></video>
+               a YouTube clip  <iframe src="https://www.youtube.com/embed/ID?start=00&amp;end=00" title="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+               With a <video> in place, add clip--live to .clip and the play button sits over it. -->
+          <div class="clip clip--ph">
+            <span class="clip__tag">Step 05</span>
+            <button class="clip__play" type="button" disabled>
+              <span class="clip__btn" aria-hidden="true"></span>
+              <span class="clip__lbl">Clip TK</span>
+            </button>
+          </div>
+          <div class="clip__cap">TK . airbox out, intake in</div>
+        </div>
+      </article>
+      <article class="step" data-i="5">
+        <div class="step__copy">
+          <span class="step__n" aria-hidden="true">06</span>
+          <div class="step__k"><i aria-hidden="true"></i>Step six . Lights</div>
+          <h3 class="step__h">Replace the housings, <em>not just the bulbs.</em></h3>
+          <p class="step__p">An LED bulb dropped into a housing designed around a halogen reflector scatters light everywhere except the road. A sealed LED or bi-LED assembly is engineered as one unit, so the beam has a proper cut-off line and the extra output actually lands where you are driving.</p>
+          <p class="step__p"><b>Why it goes here.</b> Lighting bolts on and depends on nothing else, so it waits until the mechanical work is done. Do the tail lights and the third brake light in the same session, so the back of the truck matches the front.</p>
+          <div class="step__brands">TK_BRANDS_06</div>
+        </div>
+        <div class="step__vis">
+          <!-- CLIP . swap the placeholder for either of these and nothing else changes:
+               a file   <video class="clip__v" playsinline preload="none" poster="images/step-06-poster.jpg"><source src="video/step-06.mp4" type="video/mp4"></video>
+               a YouTube clip  <iframe src="https://www.youtube.com/embed/ID?start=00&amp;end=00" title="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+               With a <video> in place, add clip--live to .clip and the play button sits over it. -->
+          <div class="clip clip--ph">
+            <span class="clip__tag">Step 06</span>
+            <button class="clip__play" type="button" disabled>
+              <span class="clip__btn" aria-hidden="true"></span>
+              <span class="clip__lbl">Clip TK</span>
+            </button>
+          </div>
+          <div class="clip__cap">TK . headlights, tails and the third brake light</div>
+        </div>
+      </article>
+      <article class="step" data-i="6">
+        <div class="step__copy">
+          <span class="step__n" aria-hidden="true">07</span>
+          <div class="step__k"><i aria-hidden="true"></i>Step seven . Steps</div>
+          <h3 class="step__h">Make the cab <em>reachable again.</em></h3>
+          <p class="step__p">A taller tire lifts the door sill by the same amount it lifts everything else. Powered boards drop when a door opens and fold flat against the rocker when it shuts, so you get a step to climb on without a fixed bar hanging below the truck.</p>
+          <p class="step__p"><b>Why it goes here.</b> Boards get mounted to the rocker and set to the height the truck actually sits at, so they wait until the tire and wheel work is finished. Plug-and-play wiring means nothing has to be cut into the factory harness.</p>
+          <div class="step__brands">TK_BRANDS_07</div>
+        </div>
+        <div class="step__vis">
+          <!-- CLIP . swap the placeholder for either of these and nothing else changes:
+               a file   <video class="clip__v" playsinline preload="none" poster="images/step-07-poster.jpg"><source src="video/step-07.mp4" type="video/mp4"></video>
+               a YouTube clip  <iframe src="https://www.youtube.com/embed/ID?start=00&amp;end=00" title="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+               With a <video> in place, add clip--live to .clip and the play button sits over it. -->
+          <div class="clip clip--ph">
+            <span class="clip__tag">Step 07</span>
+            <button class="clip__play" type="button" disabled>
+              <span class="clip__btn" aria-hidden="true"></span>
+              <span class="clip__lbl">Clip TK</span>
+            </button>
+          </div>
+          <div class="clip__cap">TK . the boards cycling</div>
+        </div>
+      </article>
+      <article class="step" data-i="7">
+        <div class="step__copy">
+          <span class="step__n" aria-hidden="true">08</span>
+          <div class="step__k"><i aria-hidden="true"></i>Step eight . Tonneau Cover</div>
+          <h3 class="step__h">Cover the bed <em>once the work is done.</em></h3>
+          <p class="step__p">A powered retractable cover rolls into a canister at the bulkhead, so the bed locks and stays dry with no panel to store in the garage. Before you order, check the bed length and make sure the rails clear anything already mounted in there.</p>
+          <p class="step__p"><b>Why it goes here.</b> A cover mounts to the bed rails and touches nothing else, so it can go on at any point in the build. Leaving it until late keeps the bed open for hauling parts while the rest of the truck is being put together.</p>
+          <div class="step__brands">TK_BRANDS_08</div>
+        </div>
+        <div class="step__vis">
+          <!-- CLIP . swap the placeholder for either of these and nothing else changes:
+               a file   <video class="clip__v" playsinline preload="none" poster="images/step-08-poster.jpg"><source src="video/step-08.mp4" type="video/mp4"></video>
+               a YouTube clip  <iframe src="https://www.youtube.com/embed/ID?start=00&amp;end=00" title="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+               With a <video> in place, add clip--live to .clip and the play button sits over it. -->
+          <div class="clip clip--ph">
+            <span class="clip__tag">Step 08</span>
+            <button class="clip__play" type="button" disabled>
+              <span class="clip__btn" aria-hidden="true"></span>
+              <span class="clip__lbl">Clip TK</span>
+            </button>
+          </div>
+          <div class="clip__cap">TK . the cover opening and closing</div>
+        </div>
+      </article>
+      <article class="step" data-i="8">
+        <div class="step__copy">
+          <span class="step__n" aria-hidden="true">09</span>
+          <div class="step__k"><i aria-hidden="true"></i>Step nine . Hitch</div>
+          <h3 class="step__h">Get the trailer <em>back to level.</em></h3>
+          <p class="step__p">Raising the truck raises the receiver with it, so a trailer that used to sit level now tows nose up. That moves weight off the trailer's front axle and onto the rear one, which is how sway starts. An adjustable drop hitch brings the coupler back down to where it was.</p>
+          <p class="step__p"><b>Why it goes here.</b> Measure from the ground to the top inside of the receiver, then to the coupler on a level trailer, and buy the drop that closes the gap. Buy it adjustable, because the next step changes that measurement again.</p>
+          <div class="step__brands">TK_BRANDS_09</div>
+        </div>
+        <div class="step__vis">
+          <!-- CLIP . swap the placeholder for either of these and nothing else changes:
+               a file   <video class="clip__v" playsinline preload="none" poster="images/step-09-poster.jpg"><source src="video/step-09.mp4" type="video/mp4"></video>
+               a YouTube clip  <iframe src="https://www.youtube.com/embed/ID?start=00&amp;end=00" title="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+               With a <video> in place, add clip--live to .clip and the play button sits over it. -->
+          <div class="clip clip--ph">
+            <span class="clip__tag">Step 09</span>
+            <button class="clip__play" type="button" disabled>
+              <span class="clip__btn" aria-hidden="true"></span>
+              <span class="clip__lbl">Clip TK</span>
+            </button>
+          </div>
+          <div class="clip__cap">TK . measuring the drop</div>
+        </div>
+      </article>
+      <article class="step" data-i="9">
+        <div class="step__copy">
+          <span class="step__n" aria-hidden="true">10</span>
+          <div class="step__k"><i aria-hidden="true"></i>Step ten . Lift &amp; Spacers</div>
+          <h3 class="step__h">Change the height <em>deliberately, not by default.</em></h3>
+          <p class="step__p">A lift kit replaces suspension components to raise the whole truck and buy clearance for a taller tire. Spacers and a leveling kit raise the front only, to take the factory rake out so the truck sits flat. They solve different problems and they are not interchangeable.</p>
+          <p class="step__p"><b>Why it goes here.</b> This truck ran its tire size without a full lift, so the height came last, once we could see exactly how much room was left. Going the other way round works too, as long as ride height is settled before the wheels are ordered. Either way, align it afterwards.</p>
+          <div class="step__brands">TK_BRANDS_10</div>
+        </div>
+        <div class="step__vis">
+          <!-- CLIP . swap the placeholder for either of these and nothing else changes:
+               a file   <video class="clip__v" playsinline preload="none" poster="images/step-10-poster.jpg"><source src="video/step-10.mp4" type="video/mp4"></video>
+               a YouTube clip  <iframe src="https://www.youtube.com/embed/ID?start=00&amp;end=00" title="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+               With a <video> in place, add clip--live to .clip and the play button sits over it. -->
+          <div class="clip clip--ph">
+            <span class="clip__tag">Step 10</span>
+            <button class="clip__play" type="button" disabled>
+              <span class="clip__btn" aria-hidden="true"></span>
+              <span class="clip__lbl">Clip TK</span>
+            </button>
+          </div>
+          <div class="clip__cap">TK . before and after ride height</div>
+        </div>
+      </article>
+      <article class="step" data-i="10">
+        <div class="step__copy">
+          <span class="step__n" aria-hidden="true">11</span>
+          <div class="step__k"><i aria-hidden="true"></i>Step eleven . Rock Lights</div>
+          <h3 class="step__h">Finish with the <em>lighting underneath.</em></h3>
+          <p class="step__p">Rock lights are sealed pods that mount inside the wheel wells and up under the frame, aimed down at the ground. Sealed to IP68 so they survive water and salt, pre-wired with enough lead to reach a switch in the cab.</p>
+          <p class="step__p"><b>Why it goes last.</b> Anything mounted under the truck goes on after the suspension and tire work is finished, so the pods and their wiring are never in the way of a jack, a wrench or a part that still has to come off.</p>
+          <div class="step__brands">TK_BRANDS_11</div>
+        </div>
+        <div class="step__vis">
+          <!-- CLIP . swap the placeholder for either of these and nothing else changes:
+               a file   <video class="clip__v" playsinline preload="none" poster="images/step-11-poster.jpg"><source src="video/step-11.mp4" type="video/mp4"></video>
+               a YouTube clip  <iframe src="https://www.youtube.com/embed/ID?start=00&amp;end=00" title="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+               With a <video> in place, add clip--live to .clip and the play button sits over it. -->
+          <div class="clip clip--ph">
+            <span class="clip__tag">Step 11</span>
+            <button class="clip__play" type="button" disabled>
+              <span class="clip__btn" aria-hidden="true"></span>
+              <span class="clip__lbl">Clip TK</span>
+            </button>
+          </div>
+          <div class="clip__cap">TK . the pods lit at night</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TRUCK EXPLORER (prototype, 2026-12-28) =====================
+     A side-view photo of the Sierra (images/sierra-side.webp) with the eleven build-order parts as hotspots.
+     Copy comes from the step panels above (#steps), so it is written once.
+     Desktop: dots + leader lines + labels. Below 1024px: dots only, tapping zooms to the part.
+     Undo: delete this section, the TRUCK EXPLORER block in style.css and in script.js. -->
+<section class="sec tp" id="explore">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Tap the truck</div>
+      <h2 class="display">Eleven steps.<br><span class="red">in this order.</span></h2>
+      <p class="lede section-lede">The order the Sierra actually went through, one step at a time. Use the arrows to move through the run. Each step says what the job is, how it works and why it sits where it does.</p>
+    </div>
+    <div class="tp__stage rv" id="tpStage">
+      <div class="tp__zoom" id="tpZoom">
+          <svg class="tp__truck" viewBox="0 0 1000 500" aria-hidden="true" focusable="false">
+            <defs>
+              <!-- spotlight: everything outside the picked part is dimmed -->
+              <mask id="tpSpot"><rect width="1000" height="500" fill="#fff"/><circle id="tpHole" cx="500" cy="250" r="70" fill="#000"/></mask>
+              <radialGradient id="tpFloor" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+            </defs>
+            <ellipse cx="500" cy="420" rx="470" ry="16" fill="url(#tpFloor)"/>
+            <!-- photo: images/sierra-side.webp (2400 x 882, transparent, edge-refined, ground shadow baked in; cut from DSC06437-3), drawn at 0.375 scale from x50 y124 so the tyres sit on y~432 -->
+            <image href="images/sierra-side.webp" x="50" y="124" width="900" height="330.75" preserveAspectRatio="xMidYMid meet"/>
+            <rect class="tp-dim" width="1000" height="500" mask="url(#tpSpot)"/>
+            <circle class="tp-ring" id="tpRing" cx="500" cy="250" r="70"/>
+            <g id="tpLines"></g>
+          </svg>
+        <div class="tp__dots" id="tpDots"></div>
+      </div>
+      <div class="tp__labels" id="tpLabels" aria-hidden="true"></div>
+      <button class="tp__reset" type="button" id="tpReset" hidden>Whole truck</button>
+      <span class="tp__hint" id="tpHint">Tap a number</span>
+    </div>
+    <div class="tp__card" id="tpCard">
+      <div class="tp__head" aria-live="polite">
+        <div class="tp__k" id="tpK"></div>
+        <h3 class="tp__h" id="tpH"></h3>
+      </div>
+      <div class="tp__p" id="tpP"></div>
+      <div class="tp__shop">
+        <!-- The product comes from the .pcard tagged data-step="N" in the parts section (name, price, image, link). -->
+        <div class="tp__buy" id="tpBuy" hidden>
+          <span class="tp__buyimg"><img id="tpBuyImg" src="" alt=""></span>
+          <div class="tp__buyinfo">
+            <div class="tp__buybrand" id="tpBuyBrand"></div>
+            <div class="tp__buyname" id="tpBuyName"></div>
+            <div class="tp__buyprice num" id="tpBuyPrice"></div>
+            <a class="tp__buybtn" id="tpBuyBtn" href="#" target="_blank" rel="noopener">Buy this part</a>
+          </div>
+        </div>
+        <p class="tp__nobuy" id="tpNoBuy" hidden>No part to buy for this step. It is shop work done before the parts go on.</p>
+      </div>
+      <!-- The step's clip is copied in from the matching step panel above, so swapping footage there updates this too. -->
+      <div class="tp__media"><div class="tp__clip" id="tpClip"></div></div>
+      <div class="tp__nav">
+        <button class="tp__btn" type="button" id="tpPrev">&larr; Previous</button>
+        <button class="tp__btn" type="button" id="tpNext">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BUY NOW PAY LATER ===================== -->
+<section class="sec bnpl" id="bnpl" style="padding-top:0">
+  <div class="wrap">
+    <div class="finbanner rv">
+      <div class="finbanner__k">Buy now, pay later</div>
+      <div class="finbanner__t">Build now. Pay over time.</div>
+      <p class="finbanner__p">
+        Want the whole list on the truck sooner? Two ways to spread it out: finance through Affirm
+        as low as 0% APR, or lease-to-own through Katapult with as low as $1 down and no credit required.
+        Checking your eligibility takes about a minute and won't affect your credit.
+      </p>
+      <button class="finbanner__btn" type="button" id="finOpen">Get pre-qualified &amp; start your build today</button>
+      <div class="finbanner__lenders">
+        <span class="finbanner__label">Payment partners</span>
+        <span class="lender"><img src="images/affirm-logo-ink.svg" alt="Affirm"></span>
+        <span class="lender lender--katapult"><img src="images/katapult-logo-pink.png" alt="Katapult"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FINANCING MODAL ===================== -->
+<div class="modal" id="finModal" role="dialog" aria-modal="true" aria-labelledby="finModalTitle" aria-hidden="true">
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__panel">
+    <button class="modal__x" type="button" data-close aria-label="Close financing options">✕</button>
+    <div class="modal__k">Buy now, pay later</div>
+    <h2 class="modal__t" id="finModalTitle">Two ways to pay over time.</h2>
+    <p class="modal__p">
+      Check your eligibility with no impact to your credit. You'll get a decision in seconds and see
+      your exact terms before you commit. Pick the one that fits and start ordering parts.
+    </p>
+    <div class="fin">
+      <div class="fincard">
+        <div class="fincard__logo"><span class="lender"><img src="images/affirm-logo-ink.svg" alt="Affirm"></span></div>
+        <span class="pill">As low as 0% APR</span>
+        <h3>Build. Pay monthly.</h3>
+        <p>
+          Finance the whole build through Custom Offsets: wheels, tires, suspension, lighting, performance,
+          and cooling parts on one approval. As low as 0% APR for qualified buyers, with predictable monthly payments and
+          no late fees or hidden fees.
+        </p>
+        <a class="btn btn--primary" href="https://www.customwheeloffset.com/financing" target="_blank" rel="noopener" data-lender="affirm">Pre-qualify with Affirm</a>
+      </div>
+      <div class="fincard">
+        <div class="fincard__logo"><span class="lender lender--katapult"><img src="images/katapult-logo-pink.png" alt="Katapult"></span></div>
+        <span class="pill">As low as $1 down</span>
+        <h3>No credit required.</h3>
+        <p>
+          Katapult's lease-to-own option gets the parts on your truck for as low as $1 down, with a decision
+          in seconds and no credit required. It's built for buyers who are still establishing or rebuilding credit.
+        </p>
+        <a class="btn btn--primary" href="https://www.customwheeloffset.com/financing" target="_blank" rel="noopener" data-lender="katapult">Pre-qualify with Katapult</a>
+      </div>
+    </div>
+    <p class="finnote">Your rate will be 0% APR or 10 to 36% APR based on credit, and is subject to an eligibility check. Payment options through Affirm are provided by these lending partners: <a href="https://www.affirm.com/lenders" target="_blank" rel="noopener">affirm.com/lenders</a>. Options depend on your purchase amount, and a down payment may be required. Katapult is a lease-to-own program with its own terms, not a loan. Learn more about payment options at Custom Offsets.</p>
+  </div>
+</div>
+
+<!-- ===================== PARTS =====================
+     Fourteen cards, prices and photos pulled from the product pages they
+     link to. a1 is the direct product page, a2 the Custom Offsets category.
+     Prices are retail as listed on the day they were pulled; re-check before
+     launch. A part on sale carries a second figure: $1,709.96<s>$1,899.95</s> -->
+<section class="sec parts" id="parts">
+  <div class="wrap wrap--wide">
+    <div class="rv">
+      <div class="kicker">Every part on the Sierra</div>
+      <h2 class="display">Full parts list.</h2>
+      <p class="lede section-lede">
+        Every part that went on the Sierra, grouped by what it is; filter to see one group at a time.
+      </p>
+      <div class="ptabs" role="tablist" aria-label="Part groups">
+        <button class="ptab" role="tab" aria-controls="pgrid" aria-selected="true" tabindex="0" data-cat="all">All Parts</button>
+        <button class="ptab" role="tab" aria-controls="pgrid" aria-selected="false" tabindex="-1" data-cat="susp">Suspension</button>
+        <button class="ptab" role="tab" aria-controls="pgrid" aria-selected="false" tabindex="-1" data-cat="wt">Wheels &amp; Tires</button>
+        <button class="ptab" role="tab" aria-controls="pgrid" aria-selected="false" tabindex="-1" data-cat="ext">Lighting &amp; Accessories</button>
+        <button class="ptab" role="tab" aria-controls="pgrid" aria-selected="false" tabindex="-1" data-cat="perf">Performance</button>
+      </div>
+    </div>
+
+    <div class="carousel rv">
+      <button class="carousel__arrow carousel__arrow--prev" type="button" id="pgPrev" aria-label="Previous parts"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+    <div class="pgrid" id="pgrid" role="tabpanel" aria-label="Parts">
+
+      <!-- ===================================================================
+           PARTS TEMPLATE . this grid is empty until the build is shot.
+           Copy one block per part. data-cat is the step it went on in:
+             susp = 01 Suspension
+             wt   = 02 Wheels & Tires
+             ext  = 03 Lighting & Accessories
+             perf = 04 Performance
+           Use pcard__img--product for a white-background product shot, and
+           a plain pcard__img for a photo of the part on the truck.
+           A price on sale takes a second figure: $1,476.45<s>$1,737.00</s>
+           a1 is the Custom Offsets product page, a2 the category fallback.
+
+      <article class="pcard rv" data-cat="susp">
+        <div class="pcard__img pcard__img--product"><img src="images/prod-xx.jpg" alt="" loading="lazy"></div>
+        <div class="pcard__body">
+          <div class="pcard__brand">BRAND</div>
+          <div class="pcard__t">PART NAME</div>
+          <p class="pcard__p">One or two sentences on what it is and why it earned its place.</p>
+          <div class="pcard__price pcard__price--top num">$0.00</div>
+          <div class="pcard__acts">
+            <a class="a1" href="CO_PRODUCT_URL" target="_blank" rel="noopener">View Product</a>
+            <a class="a2" href="CO_CATEGORY_URL" target="_blank" rel="noopener">Shop Suspension</a>
+          </div>
+        </div>
+      </article>
+
+           =================================================================== -->
+
+      <article class="pcard rv" data-step="10" data-cat="susp">
+        <div class="pcard__img pcard__img--product"><img src="https://images.customwheeloffset.com/buy2/web/4112-BDS1800FSR-vivid-1-bds-suspension-4-inch-lift-kit-fox-20-performance-series-front-and-rear-shock-vivid.webp" alt="BDS Suspension 4 inch lift kit with Fox 2.0 Performance Series shocks" loading="lazy"></div>
+        <div class="pcard__body">
+          <div class="pcard__brand">BDS Suspension</div>
+          <div class="pcard__t">4 Inch Lift Kit . Fox 2.0 Performance Series</div>
+          <p class="pcard__p">A full bracket kit with Fox 2.0 shocks front and rear. A lift raises the whole truck rather than just the nose, which is what buys real clearance for a taller tire instead of only taking out the factory rake.</p>
+          <div class="pcard__price pcard__price--top num">$2,836.12</div>
+          <div class="pcard__acts">
+            <a class="a1" href="https://www.customwheeloffset.com/store/suspension/145653/bds-suspension-4-lift-kit-fox-20-performance-series-front-rear-shocks-19-24-chevy-1500-gmc-1500-4wd-gas" target="_blank" rel="noopener">View Product</a>
+            <a class="a2" href="https://www.customwheeloffset.com/store/suspension/lift-kits" target="_blank" rel="noopener">Shop Lift Kits</a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard rv" data-step="2" data-cat="wt">
+        <div class="pcard__img pcard__img--product"><span class="pcard__flag">Package</span><img src="https://images.customwheeloffset.com/wheels/artemoffroad/a206/a206_chrome_white.jpg" alt="Artem Offroad A206 chrome wheel with Toyo Open Country A/T III tire package" loading="lazy"></div>
+        <div class="pcard__body">
+          <div class="pcard__brand">Artem Offroad . Toyo Tires</div>
+          <div class="pcard__t">A206 22x10 -19 . Open Country A/T III 33x12.50R22LT</div>
+          <p class="pcard__p">The wheel and tire bought together as one fitment, mounted and balanced before it ships. Buying the set as a package is the only way the two parts get checked against each other instead of against a guess.</p>
+          <div class="pcard__price pcard__price--top num">$4,371.16<s>$4,391.16</s><em>set of 4</em></div>
+          <div class="pcard__acts">
+            <a class="a1" href="https://www.customwheeloffset.com/buy-wheel-offset2/A206-221061397-19C/355950/artem-offroad-a206-22x10-19-toyo-tires-open-country-a-t-iii-33x1250r22lt?vehicle_type=Truck&amp;packageFlow=true&amp;quantity=4" target="_blank" rel="noopener">View Package</a>
+            <a class="a2" href="https://www.customwheeloffset.com/wheels-tires" target="_blank" rel="noopener">Shop Packages</a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard rv" data-cat="wt">
+        <div class="pcard__img pcard__img--product"><img src="https://images.customwheeloffset.com/wheels/artemoffroad/a206/a206_chrome_white.jpg" alt="Artem Offroad A206 22x10 -19 chrome wheel" loading="lazy"></div>
+        <div class="pcard__body">
+          <div class="pcard__brand">Artem Offroad</div>
+          <div class="pcard__t">A206 22x10 -19 . Chrome</div>
+          <p class="pcard__p">A 22x10 rotary forged wheel in chrome on a 6x139.7 bolt pattern, 4.75 inches of backspacing, with a split six-spoke face and exposed hardware around the hub. The -19 offset is what pushes the stance out past the fenders.</p>
+          <div class="pcard__price pcard__price--top num">$580.00<em>each . $2,320 set of 4</em></div>
+          <div class="pcard__acts">
+            <a class="a1" href="https://www.customwheeloffset.com/buy-wheel-offset/A206-221061397-19C/artem-offroad-a206-22x10-19" target="_blank" rel="noopener">View Product</a>
+            <a class="a2" href="https://www.customwheeloffset.com/store/wheels" target="_blank" rel="noopener">Shop Wheels</a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard rv" data-cat="wt">
+        <div class="pcard__img pcard__img--product"><img src="https://images.customwheeloffset.com/tires/toyotires/opencountryatiii/opencountryatiii_white_top3.jpg" alt="Toyo Open Country A/T III 33x12.50R22LT tire" loading="lazy"></div>
+        <div class="pcard__body">
+          <div class="pcard__brand">Toyo Tires</div>
+          <div class="pcard__t">Open Country A/T III . 33x12.50R22LT</div>
+          <p class="pcard__p">A 33 inch load range E all terrain that still behaves on the highway, which matters on a truck that gets driven every day. Sized to fill the wells once the fronts are trimmed for clearance.</p>
+          <div class="pcard__price pcard__price--top num">$517.79<em>each . $2,071.16 set of 4</em></div>
+          <div class="pcard__acts">
+            <a class="a1" href="https://www.customwheeloffset.com/buy-wheel-offset2/355950/toyo-tires-open-country-a-t-iii-33x1250r22lt-tires" target="_blank" rel="noopener">View Product</a>
+            <a class="a2" href="https://www.customwheeloffset.com/store/tires/all-terrain" target="_blank" rel="noopener">Shop All Terrain</a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard rv" data-step="6" data-cat="ext">
+        <div class="pcard__img pcard__img--product"><img src="https://images.customwheeloffset.com/buy2/web/3232-LF544-vivid-1-morimoto-xb-led-headlight-set-vivid.jpg" alt="Morimoto XB LED headlight set for 2014-2018 GMC Sierra" loading="lazy"></div>
+        <div class="pcard__body">
+          <div class="pcard__brand">Morimoto</div>
+          <div class="pcard__t">XB LED Headlights . LF544</div>
+          <p class="pcard__p">A sealed bi-LED projector assembly with its own DRL, built to drop onto the factory mounts and plug into the stock harness. The single biggest change you can make to the front of this truck without touching bodywork.</p>
+          <div class="pcard__price pcard__price--top num">$1,499.00</div>
+          <div class="pcard__acts">
+            <a class="a1" href="https://www.customwheeloffset.com/store/lighting/59006/morimoto-xb-led-projector-headlights-14-18-gmc-1500-15-19-2500-hd-3500-hd" target="_blank" rel="noopener">View Product</a>
+            <a class="a2" href="https://www.customwheeloffset.com/store/lighting/headlights" target="_blank" rel="noopener">Shop Headlights</a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard rv" data-cat="ext">
+        <div class="pcard__img pcard__img--product"><img src="https://images.customwheeloffset.com/buy2/web/3232-LF731-vivid-1-morimoto-smoked-xb-led-taillights-pair-gmc-sierra-2014-2018-vivid.jpg" alt="Morimoto XB LED smoked tail lights for 2014-2018 GMC Sierra" loading="lazy"></div>
+        <div class="pcard__body">
+          <div class="pcard__brand">Morimoto</div>
+          <div class="pcard__t">XB LED Tail Lights . Smoked . LF731</div>
+          <p class="pcard__p">Smoked lenses with full LED internals, sealed against water and wired to the GM multi-pin input. Changing the tails is what keeps the back of the truck from giving away how old it is.</p>
+          <div class="pcard__price pcard__price--top num">$539.00</div>
+          <div class="pcard__acts">
+            <a class="a1" href="https://www.customwheeloffset.com/store/lighting/138954/morimoto-xb-led-tail-lights-pair-smoked-14-18-gmc-sierra-1500-15-19-2500hd-3500hd" target="_blank" rel="noopener">View Product</a>
+            <a class="a2" href="https://www.customwheeloffset.com/store/lighting/tail-lights" target="_blank" rel="noopener">Shop Tail Lights</a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard rv" data-cat="ext">
+        <div class="pcard__img pcard__img--product"><img src="https://images.customwheeloffset.com/buy2/web/3232-X3B45-vivid-1-morimoto-x3b-led-brake-light-chevrolet-silverado-gmc-sierra-2014-2018-vivid.webp" alt="Morimoto X3B LED third brake light" loading="lazy"></div>
+        <div class="pcard__body">
+          <div class="pcard__brand">Morimoto</div>
+          <div class="pcard__t">X3B LED Third Brake Light</div>
+          <p class="pcard__p">Quad red brake optics in a piano black housing, with white bed lighting built into the same unit. It plugs into the stock harness and is the piece that ties the smoked tails together.</p>
+          <div class="pcard__price pcard__price--top num">$239.00</div>
+          <div class="pcard__acts">
+            <a class="a1" href="https://www.customwheeloffset.com/store/lighting/112944/morimoto-x3b-led-brake-light-14-18-chevrolet-silverado-gmc-sierra-1500" target="_blank" rel="noopener">View Product</a>
+            <a class="a2" href="https://www.customwheeloffset.com/store/lighting/exterior-lighting" target="_blank" rel="noopener">Shop Exterior Lighting</a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard rv" data-step="11" data-cat="ext">
+        <div class="pcard__img pcard__img--product"><img src="https://cdn.shopify.com/s/files/1/0695/1406/8264/files/144W_OFF.jpg?v=1762198034" alt="Customs Unlimited pure white 144 LED rock light kit" loading="lazy"></div>
+        <div class="pcard__body">
+          <div class="pcard__brand">Customs Unlimited</div>
+          <div class="pcard__t">Pure White 144 LED Rock Light Kit . 4 Pod</div>
+          <p class="pcard__p">Four pre-wired IP68 pods with 15 feet of lead on each one, so it is a plug and play job rather than a wiring project. Under a lifted truck they fill in everything the headlights never reach.</p>
+          <div class="pcard__price pcard__price--top num">$285.00<em>4 pod kit</em></div>
+          <div class="pcard__acts">
+            <a class="a1" href="https://customsunlimited.com/collections/rock-lights/products/pure-white-144-led-plug-play-blazing-rock-light-kit" target="_blank" rel="noopener">View Product</a>
+            <a class="a2" href="https://www.customwheeloffset.com/store/lighting/rock-lights" target="_blank" rel="noopener">Shop Rock Lights</a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard rv" data-step="8" data-cat="ext">
+        <div class="pcard__img pcard__img--product"><img src="https://images.customwheeloffset.com/buy2/web/196742-1-rough-country-powered-retractable-bed-cover.jpg" alt="Rough Country powered retractable bed cover" loading="lazy"></div>
+        <div class="pcard__body">
+          <div class="pcard__brand">Rough Country</div>
+          <div class="pcard__t">Powered Retractable Bed Cover</div>
+          <p class="pcard__p">A hard retractable cover that opens and closes on a switch, so the bed is secure and dry without anything to store in the garage. On a truck that works, this is the accessory that gets used daily.</p>
+          <div class="pcard__price pcard__price--top num">$1,709.96<s>$1,899.95</s></div>
+          <div class="pcard__acts">
+            <a class="a1" href="https://www.customwheeloffset.com/store/exterior-accessories/196742/rough-country-powered-retractable-bed-cover" target="_blank" rel="noopener">View Product</a>
+            <a class="a2" href="https://www.customwheeloffset.com/store/exterior-accessories/bed-accessories" target="_blank" rel="noopener">Shop Bed Accessories</a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard rv" data-step="7" data-cat="ext">
+        <div class="pcard__img pcard__img--product"><img src="https://images.customwheeloffset.com/buy2/web/2409-1-amp-research-powersteps-2014-2018-silverado-sierra-1500-2015-2019-silverado-sierra-2500-3500-with-double-and-crew-cabs-excludes-diesel-plug-n-play.jpg" alt="AMP Research PowerStep electric running boards" loading="lazy"></div>
+        <div class="pcard__body">
+          <div class="pcard__brand">AMP Research</div>
+          <div class="pcard__t">PowerStep Electric Running Boards . Plug-N-Play</div>
+          <p class="pcard__p">Boards that drop when a door opens and tuck away when it shuts, which is the honest answer to a 4 inch lift and 33s. Plug-N-Play wiring means no splicing into the truck.</p>
+          <div class="pcard__price pcard__price--top num">$1,899.99</div>
+          <div class="pcard__acts">
+            <a class="a1" href="https://www.customwheeloffset.com/store/exterior-accessories/2409/amp-research-powerstep-plug-n-play-14-18-chevy-gmc-1500-15-19-2500-3500-double-crew-cab-gas-only-on-hd" target="_blank" rel="noopener">View Product</a>
+            <a class="a2" href="https://www.customwheeloffset.com/store/exterior-accessories/step-bars" target="_blank" rel="noopener">Shop Step Bars</a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard rv" data-step="9" data-cat="ext">
+        <div class="pcard__img pcard__img--product"><img src="https://cdn.shopify.com/s/files/1/0768/4174/6685/files/Website-PHANTOM-ProductImage-GH-2613X_a6f0e30b-063d-4598-8bd6-40ae4c97f556.jpg?v=1777893947" alt="GEN-Y Phantom-X 10K drop hitch with dual ball mount" loading="lazy"></div>
+        <div class="pcard__body">
+          <div class="pcard__brand">GEN-Y Hitch</div>
+          <div class="pcard__t">Phantom-X 10K Drop Hitch . 2 Inch Shank</div>
+          <p class="pcard__p">A 10,000 pound rated drop hitch with a dual ball mount and a 4.5 inch drop, adjustable across three positions. Lift the truck and the trailer tows nose up until something like this puts it back level.</p>
+          <div class="pcard__price pcard__price--top num">$219.96</div>
+          <div class="pcard__acts">
+            <a class="a1" href="https://genyhitch.com/products/phantom-x-10k-drop-hitch-2-shank?variant=47490373779709" target="_blank" rel="noopener">View Product</a>
+            <a class="a2" href="https://www.customwheeloffset.com/store/exterior-accessories/towing" target="_blank" rel="noopener">Shop Towing</a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard rv" data-step="4" data-cat="perf">
+        <div class="pcard__img pcard__img--product"><img src="https://images.customwheeloffset.com/buy2/web/0722-S5082409-vivid-1-mbrp-exhaust-3in-cat-back-dual-split-side-t409-vivid.jpg" alt="MBRP 3 inch cat-back dual split side exit exhaust" loading="lazy"></div>
+        <div class="pcard__body">
+          <div class="pcard__brand">MBRP</div>
+          <div class="pcard__t">3 Inch Cat-Back . Dual Split Side Exit . T409</div>
+          <p class="pcard__p">T409 stainless from the cat back, 3 inch through the mid pipe and out the side in a dual split exit. It is the cheapest way to make the truck sound like the way it now looks.</p>
+          <div class="pcard__price pcard__price--top num">$844.99</div>
+          <div class="pcard__acts">
+            <a class="a1" href="https://www.customwheeloffset.com/store/performance/62374/mbrp-3-dual-split-side-exit-cat-back-exhaust-14-18-chevy-gmc-1500-43l-53l-t409" target="_blank" rel="noopener">View Product</a>
+            <a class="a2" href="https://www.customwheeloffset.com/store/performance/exhaust" target="_blank" rel="noopener">Shop Exhaust</a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard rv" data-step="3" data-cat="perf">
+        <div class="pcard__img pcard__img--product"><img src="https://images.customwheeloffset.com/buy2/web/0372-85450-250-vivid-1-edge-evolution-cts3-vivid.webp" alt="Edge Evolution CTS3 tuner and monitor" loading="lazy"></div>
+        <div class="pcard__body">
+          <div class="pcard__brand">Edge Products</div>
+          <div class="pcard__t">Evolution CTS3</div>
+          <p class="pcard__p">A tuner and a colour touchscreen monitor in one, so the truck gets recalibrated for the bigger tires and you can watch what it is doing afterward. Correcting the speedometer alone earns it a place.</p>
+          <div class="pcard__price pcard__price--top num">$799.95</div>
+          <div class="pcard__acts">
+            <a class="a1" href="https://www.customwheeloffset.com/store/performance/206794/edge-evolution-cts3" target="_blank" rel="noopener">View Product</a>
+            <a class="a2" href="https://www.customwheeloffset.com/store/performance/tuners-and-gauges" target="_blank" rel="noopener">Shop Tuners</a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard rv" data-step="5" data-cat="perf">
+        <div class="pcard__img pcard__img--product"><img src="https://cdn.vividracing.com/file/vr/956/2025/827-603p.jpg" alt="HPS Performance polished cold air intake kit with heat shield" loading="lazy"></div>
+        <div class="pcard__body">
+          <div class="pcard__brand">HPS Performance</div>
+          <div class="pcard__t">Polished Cold Air Intake Kit . Heat Shield</div>
+          <p class="pcard__p">A polished intake with the heat shield included, so the filter pulls cool air instead of engine bay heat. It opens up the top end and gives the 5.3 some manners under the hood.</p>
+          <div class="pcard__price pcard__price--top num">$356.00</div>
+          <div class="pcard__acts">
+            <a class="a1" href="https://www.customwheeloffset.com/store/performance/234864/hps-performance-hps-polished-cold-air-intake-kit-includes-heat-shield-chevy-suburban-2015-2020" target="_blank" rel="noopener">View Product</a>
+            <a class="a2" href="https://www.customwheeloffset.com/store/performance/intake" target="_blank" rel="noopener">Shop Intake</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+      <button class="carousel__arrow carousel__arrow--next" type="button" id="pgNext" aria-label="Next parts"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+    </div>
+
+    <div class="pager rv" id="pager" hidden>
+      <div class="pager__info" aria-live="polite">Page <b id="pgNow">1</b> of <b id="pgTotal">1</b> <span id="pgCount"></span></div>
+      <div class="pager__dots" id="pgDots"></div>
+    </div>
+
+    <div class="shopall rv">
+      <a class="btn btn--primary btn--wide" href="https://www.customwheeloffset.com/" target="_blank" rel="noopener">Shop all parts</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VIDEO ===================== -->
+<section class="sec video" id="watch">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Watch it now</div>
+      <h2 class="display">Watch the build.</h2>
+      <p class="lede section-lede">
+        All four steps on camera, in order, with what each one changed about the truck and where the build
+        would have gone sideways if we had done them in a different order.
+      </p>
+    </div>
+    <div class="vidbox rv">
+      <!-- Replace this placeholder block with the live embed:
+           <iframe src="https://www.youtube.com/embed/TK_VIDEO_ID" title="The correct order to build a truck"
+                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                   allowfullscreen loading="lazy"></iframe> -->
+      <div class="vidbox__ph">
+        <div class="playmark" aria-hidden="true"></div>
+        <div class="label vidbox__label">YouTube embed goes here</div>
+        <div><span class="tk">TK_VIDEO_ID</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STORY ===================== -->
+<section class="sec" id="story">
+  <div class="story__bg" aria-hidden="true">
+    <div class="ph story__ph"><b>Shop photo</b><em>TK . wide, behind the story</em></div>
+  </div>
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">The build story</div>
+      <h2 class="display">Building a truck<br>in the right order.</h2>
+      <div class="byline">Custom Offsets Build Team . 5 Min Read</div>
+    </div>
+    <div class="prose rv">
+      <p>
+        Realistically, nobody is buying every part they want for their truck at once. It comes a piece at a
+        time, usually whenever there is money for the next piece. Which means the question that actually
+        matters is not <em>what</em> to buy. It is <strong>what to buy first</strong>.
+      </p>
+      <p>
+        Get that wrong and two things happen. The truck spends months looking like it is halfway through a
+        build, because the parts that went on do not agree with each other yet. And you end up selling
+        something you already paid for, because you bought it for the truck you had instead of the truck you
+        were building.
+      </p>
+
+      <h3>So we built one in order</h3>
+      <p>
+        We started with a stock <strong>2018 GMC Sierra 1500</strong> and built it the way we would tell
+        anybody to build theirs. Four steps. Suspension, then wheels and tires, then lighting and the
+        accessories that hang off the outside, then performance. At no point in that run does the truck look
+        unfinished, and at no point do you buy something twice.
+      </p>
+      <p>
+        Open any step above and you get the same three things. What went on. Why it sits in that position.
+        And what it costs you to skip ahead to it, because that is the part nobody tells you until you have
+        already done it.
+      </p>
+
+      <h3>Why suspension is first</h3>
+      <p>
+        <span class="tk">TK_STORY_SUSPENSION</span> Ride height is the number every other decision gets measured against, and it is
+        the one people change last and regret most.
+      </p>
+
+      <h3>Why wheels and tires are second</h3>
+      <p>
+        <span class="tk">TK_STORY_WHEELS</span> This is the step that changes the truck from across a parking lot, which is exactly
+        why it is tempting to do first, and exactly why doing it first is how people end up with a set to
+        sell.
+      </p>
+
+      <h3>Why performance is last</h3>
+      <p>
+        <span class="tk">TK_STORY_PERFORMANCE</span> It is the one step nothing else depends on, so it is the one that can wait
+        without holding up anything behind it.
+      </p>
+
+      <h3>Fitment, before you order anything</h3>
+      <p>
+        Every part on this page is specified for this truck unless the card says otherwise, and a lot of them
+        are year, cab and bed specific. Run your own truck through the
+        <a href="https://www.customwheeloffset.com/" target="_blank" rel="noopener">fitment gallery</a>
+        before you buy, because a 2018 Sierra 1500 does not always take what a 2022 does.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== THE YEAR IN BUILDS =====================
+     Ten pillar builds from 2026, newest first. Thumbnails come straight off
+     YouTube, so a new build is four lines: month, truck, title, video id,
+     and the landing page if it has one. -->
+<section class="sec year" id="year">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Ten trucks, one year</div>
+      <h2 class="display">Everything we built<br><span class="red">in 2026.</span></h2>
+      <p class="lede section-lede">
+        The Sierra is the last one of the year. Here is everything that came before it, newest first, with
+        the full build page wherever there is one.
+      </p>
+    </div>
+    <div class="ygrid rv">
+      <article class="ycard rv">
+        <a class="ycard__img" href="https://www.youtube.com/watch?v=DsqddjVYbBE" target="_blank" rel="noopener" aria-label="Watch Upgrades you NEED for your work truck">
+          <img src="https://i.ytimg.com/vi/DsqddjVYbBE/hqdefault.jpg" alt="" loading="lazy">
+          <span class="ycard__play" aria-hidden="true"></span>
+          <span class="ycard__mon">Nov</span>
+        </a>
+        <div class="ycard__body">
+          <div class="ycard__truck">2019 Ford F-350 XLT</div>
+          <div class="ycard__t">Upgrades you NEED for your work truck</div>
+          <div class="ycard__acts">
+            <a class="a2" href="https://www.youtube.com/watch?v=DsqddjVYbBE" target="_blank" rel="noopener">Watch</a>
+            <a class="a1" href="https://www.customwheeloffset.com/f350-build" target="_blank" rel="noopener">See the build</a>
+          </div>
+        </div>
+      </article>
+      <article class="ycard rv">
+        <a class="ycard__img" href="https://www.youtube.com/watch?v=HwY_0uqxIR0" target="_blank" rel="noopener" aria-label="Watch How far can a Marketplace beater really go?">
+          <img src="https://i.ytimg.com/vi/HwY_0uqxIR0/hqdefault.jpg" alt="" loading="lazy">
+          <span class="ycard__play" aria-hidden="true"></span>
+          <span class="ycard__mon">Oct</span>
+        </a>
+        <div class="ycard__body">
+          <div class="ycard__truck">2006 GMC Sierra 1500</div>
+          <div class="ycard__t">How far can a Marketplace beater really go?</div>
+          <div class="ycard__acts">
+            <a class="a2" href="https://www.youtube.com/watch?v=HwY_0uqxIR0" target="_blank" rel="noopener">Watch</a>
+            <a class="a1" href="https://www.customwheeloffset.com/burnout-build" target="_blank" rel="noopener">See the build</a>
+          </div>
+        </div>
+      </article>
+      <article class="ycard rv">
+        <a class="ycard__img" href="https://www.youtube.com/watch?v=Nysw3FYPZ1M" target="_blank" rel="noopener" aria-label="Watch Building a DREAM Work Truck!">
+          <img src="https://i.ytimg.com/vi/Nysw3FYPZ1M/hqdefault.jpg" alt="" loading="lazy">
+          <span class="ycard__play" aria-hidden="true"></span>
+          <span class="ycard__mon">Oct</span>
+        </a>
+        <div class="ycard__body">
+          <div class="ycard__truck">2026 Ram 3500</div>
+          <div class="ycard__t">Building a DREAM Work Truck!</div>
+          <div class="ycard__acts">
+            <a class="a2" href="https://www.youtube.com/watch?v=Nysw3FYPZ1M" target="_blank" rel="noopener">Watch</a>
+            <a class="a1" href="https://www.customwheeloffset.com/showpig-build" target="_blank" rel="noopener">See the build</a>
+          </div>
+        </div>
+      </article>
+      <article class="ycard rv">
+        <a class="ycard__img" href="https://www.youtube.com/watch?v=5Ls8Adg0KO0" target="_blank" rel="noopener" aria-label="Watch Can you build a decent truck in a driveway?">
+          <img src="https://i.ytimg.com/vi/5Ls8Adg0KO0/hqdefault.jpg" alt="" loading="lazy">
+          <span class="ycard__play" aria-hidden="true"></span>
+          <span class="ycard__mon">Sep</span>
+        </a>
+        <div class="ycard__body">
+          <div class="ycard__truck">2018 Ford F-150 5.0</div>
+          <div class="ycard__t">Can you build a decent truck in a driveway?</div>
+          <div class="ycard__acts">
+            <a class="a2" href="https://www.youtube.com/watch?v=5Ls8Adg0KO0" target="_blank" rel="noopener">Watch</a>
+            <a class="a1" href="https://www.customwheeloffset.com/august-build" target="_blank" rel="noopener">See the build</a>
+          </div>
+        </div>
+      </article>
+      <article class="ycard rv">
+        <a class="ycard__img" href="https://www.youtube.com/watch?v=6HnCFCKtX8I" target="_blank" rel="noopener" aria-label="Watch Taking a basic build and making it stand out">
+          <img src="https://i.ytimg.com/vi/6HnCFCKtX8I/hqdefault.jpg" alt="" loading="lazy">
+          <span class="ycard__play" aria-hidden="true"></span>
+          <span class="ycard__mon">Jul</span>
+        </a>
+        <div class="ycard__body">
+          <div class="ycard__truck">2021 Chevy Silverado 1500</div>
+          <div class="ycard__t">Taking a basic build and making it stand out</div>
+          <div class="ycard__acts">
+            <a class="a2" href="https://www.youtube.com/watch?v=6HnCFCKtX8I" target="_blank" rel="noopener">Watch</a>
+            <a class="a1" href="https://www.customwheeloffset.com/your-truck-isnt-done-build" target="_blank" rel="noopener">See the build</a>
+          </div>
+        </div>
+      </article>
+      <article class="ycard rv">
+        <a class="ycard__img" href="https://www.youtube.com/watch?v=yBt9Xe2ir3I" target="_blank" rel="noopener" aria-label="Watch The PERFECT Daily Driver Without Losing Any Capability?">
+          <img src="https://i.ytimg.com/vi/yBt9Xe2ir3I/hqdefault.jpg" alt="" loading="lazy">
+          <span class="ycard__play" aria-hidden="true"></span>
+          <span class="ycard__mon">Jun</span>
+        </a>
+        <div class="ycard__body">
+          <div class="ycard__truck">2019 Ram 1500</div>
+          <div class="ycard__t">The PERFECT Daily Driver Without Losing Any Capability?</div>
+          <div class="ycard__acts">
+            <a class="a2" href="https://www.youtube.com/watch?v=yBt9Xe2ir3I" target="_blank" rel="noopener">Watch</a>
+            <a class="a1" href="https://www.customwheeloffset.com/daily-driver-build" target="_blank" rel="noopener">See the build</a>
+          </div>
+        </div>
+      </article>
+      <article class="ycard rv">
+        <a class="ycard__img" href="https://www.youtube.com/watch?v=LIlA-iF9ZWM" target="_blank" rel="noopener" aria-label="Watch Can You Really Build a Show Truck for Under $9,000?">
+          <img src="https://i.ytimg.com/vi/LIlA-iF9ZWM/hqdefault.jpg" alt="" loading="lazy">
+          <span class="ycard__play" aria-hidden="true"></span>
+          <span class="ycard__mon">Jun</span>
+        </a>
+        <div class="ycard__body">
+          <div class="ycard__truck">2018 Chevy Silverado 1500</div>
+          <div class="ycard__t">Can You Really Build a Show Truck for Under $9,000?</div>
+          <div class="ycard__acts">
+            <a class="a2" href="https://www.youtube.com/watch?v=LIlA-iF9ZWM" target="_blank" rel="noopener">Watch</a>
+            <a class="a1" href="https://www.customwheeloffset.com/big-baller-build" target="_blank" rel="noopener">See the build</a>
+          </div>
+        </div>
+      </article>
+      <article class="ycard rv">
+        <a class="ycard__img" href="https://www.youtube.com/watch?v=i90zKMT41Ao" target="_blank" rel="noopener" aria-label="Watch Building a 6.0 Powerstroke the RIGHT WAY">
+          <img src="https://i.ytimg.com/vi/i90zKMT41Ao/hqdefault.jpg" alt="" loading="lazy">
+          <span class="ycard__play" aria-hidden="true"></span>
+          <span class="ycard__mon">Apr</span>
+        </a>
+        <div class="ycard__body">
+          <div class="ycard__truck">2004 Ford 6.0 Powerstroke</div>
+          <div class="ycard__t">Building a 6.0 Powerstroke the RIGHT WAY</div>
+          <div class="ycard__acts">
+            <a class="a2" href="https://www.youtube.com/watch?v=i90zKMT41Ao" target="_blank" rel="noopener">Watch</a>
+            <a class="a1" href="https://www.customwheeloffset.com/6.0-powerstroke-build" target="_blank" rel="noopener">See the build</a>
+          </div>
+        </div>
+      </article>
+      <article class="ycard rv">
+        <a class="ycard__img" href="https://www.youtube.com/watch?v=BH5Dzu1Bkt0" target="_blank" rel="noopener" aria-label="Watch 3 Weeks Building A Veteran's Dream Truck">
+          <img src="https://i.ytimg.com/vi/BH5Dzu1Bkt0/hqdefault.jpg" alt="" loading="lazy">
+          <span class="ycard__play" aria-hidden="true"></span>
+          <span class="ycard__mon">Mar</span>
+        </a>
+        <div class="ycard__body">
+          <div class="ycard__truck">2023 Ram 2500</div>
+          <div class="ycard__t">3 Weeks Building A Veteran's Dream Truck</div>
+          <div class="ycard__acts">
+            <a class="a2" href="https://www.youtube.com/watch?v=BH5Dzu1Bkt0" target="_blank" rel="noopener">Watch</a>
+            <span class="ycard__none">No build page</span>
+          </div>
+        </div>
+      </article>
+      <article class="ycard rv">
+        <a class="ycard__img" href="https://www.youtube.com/watch?v=aPNH17aiNTk" target="_blank" rel="noopener" aria-label="Watch Building our Employees' Silverado | Full Transformation">
+          <img src="https://i.ytimg.com/vi/aPNH17aiNTk/hqdefault.jpg" alt="" loading="lazy">
+          <span class="ycard__play" aria-hidden="true"></span>
+          <span class="ycard__mon">Feb</span>
+        </a>
+        <div class="ycard__body">
+          <div class="ycard__truck">2023 Chevy Silverado 1500</div>
+          <div class="ycard__t">Building our Employees' Silverado | Full Transformation</div>
+          <div class="ycard__acts">
+            <a class="a2" href="https://www.youtube.com/watch?v=aPNH17aiNTk" target="_blank" rel="noopener">Watch</a>
+            <span class="ycard__none">No build page</span>
+          </div>
+        </div>
+      </article>
+      <!-- closing tile: the whole card links to the channel -->
+      <a class="ycard ycard--yt rv" href="https://www.youtube.com/@CustomOffsets" target="_blank" rel="noopener">
+        <span class="ycard__yt-in">
+          <svg class="ycard__yt-logo" viewBox="0 0 28 20" aria-hidden="true" focusable="false"><path fill="#fff" d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9Z"/><path fill="#CE1126" d="M11.2 14.3 18.4 10l-7.2-4.3v8.6Z"/></svg>
+          <span class="ycard__yt-t">Every build<br>on YouTube</span>
+          <span class="ycard__yt-cta">Visit the channel <span aria-hidden="true">&rarr;</span></span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="sec faqsec" id="faq">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Straight answers</div>
+      <h2 class="display">Questions we get<br>about build order.</h2>
+    </div>
+    <div class="faq rv">
+      <div class="q">
+        <button class="q__btn" aria-expanded="false"><span class="q__t">What is the correct order, in one line?</span><span class="q__ic" aria-hidden="true"></span></button>
+        <div class="q__body"><p>Trimming, wheels and tires, tuner, exhaust, intake, lights, steps, tonneau cover, hitch, lift and spacers, rock lights. The first three belong together because each one sets a number the next one needs. Exhaust and intake are a pair. Everything after that bolts onto a truck that has stopped changing shape, which is why it waits.</p></div>
+      </div>
+      <div class="q">
+        <button class="q__btn" aria-expanded="false"><span class="q__t">Why does trimming come before the wheels and tires?</span><span class="q__ic" aria-hidden="true"></span></button>
+        <div class="q__body"><p>You still buy the wheels and tires first. You just cut the plastic before you bolt the finished set on for good. Mock one corner up, find where it rubs at full lock and under compression, and trim while the fender liner is still easy to get at. Doing it the other way round means pulling a wheel you have already paid for back off.</p></div>
+      </div>
+      <div class="q">
+        <button class="q__btn" aria-expanded="false"><span class="q__t">What if I already did it out of order?</span><span class="q__ic" aria-hidden="true"></span></button>
+        <div class="q__body"><p><span class="tk">TK_FAQ_OUT_OF_ORDER</span> Most of it is recoverable, and the fix is usually cheaper than people assume.</p></div>
+      </div>
+      <div class="q">
+        <button class="q__btn" aria-expanded="false"><span class="q__t">How long does each step take?</span><span class="q__ic" aria-hidden="true"></span></button>
+        <div class="q__body"><p><span class="tk">TK_FAQ_TIME</span></p></div>
+      </div>
+      <div class="q">
+        <button class="q__btn" aria-expanded="false"><span class="q__t">Can I do this to a truck I already own?</span><span class="q__ic" aria-hidden="true"></span></button>
+        <div class="q__body"><p><span class="tk">TK_FAQ_ALREADY_OWN</span> The order holds whatever you are starting from. Work out which of these steps your truck has already had, and pick up from the earliest one it is missing.</p></div>
+      </div>
+      <div class="q">
+        <button class="q__btn" aria-expanded="false"><span class="q__t">Will these parts fit my truck?</span><span class="q__ic" aria-hidden="true"></span></button>
+        <div class="q__body"><p>Everything here is specified for a 2018 GMC Sierra 1500 unless the card says otherwise. Cab configuration, bed length and drivetrain all change the answer on suspension and on anything that bolts to the outside. Run your own year, make, model and trim through the fitment gallery before you order anything on this page.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BLOGS ===================== -->
+<section class="sec blogs" id="blogs">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Latest from the garage</div>
+      <h2 class="display">Build knowledge.<br>Straight from Custom Offsets.</h2>
+      <p class="lede section-lede">
+        Build guides, brand breakdowns, and behind-the-scenes work from the Custom Offsets team; real
+        fitment, real builds, and real opinions, with no filler.
+      </p>
+    </div>
+    <!-- Real Custom Offsets posts on the current-gen Sierra 1500, pulled from customwheeloffset.com/blog on 2026-12-21.
+         The blog has no post on the 2026 Sierra by name; these three cover the current generation (2025-2026 noted in each).
+         Images are the posts' own featured images, saved locally as images/blog-01..03.jpg. -->
+    <div class="bgrid">
+      <a class="bcard rv" href="https://www.customwheeloffset.com/blogs/1624/what-wheels-and-tires-best-fit-a-current-generation-gmc-sierra-1500" target="_blank" rel="noopener">
+        <div class="bcard__img"><img src="images/blog-01.jpg" alt="" loading="lazy"></div>
+        <div class="bcard__body">
+          <div class="bcard__cat">Fitment Guides</div>
+          <div class="bcard__t">What Wheels and Tires Best Fit A Current-Generation GMC Sierra 1500?</div>
+          <div class="bcard__m"><time datetime="2026-08-13">August 13, 2026</time></div>
+        </div>
+      </a>
+      <a class="bcard rv" href="https://www.customwheeloffset.com/blogs/1910/top-exterior-mods-for-the-gmc-sierra-1500" target="_blank" rel="noopener">
+        <div class="bcard__img"><img src="images/blog-02.jpg" alt="" loading="lazy"></div>
+        <div class="bcard__body">
+          <div class="bcard__cat">Exterior Mods</div>
+          <div class="bcard__t">Top Exterior Mods for the GMC Sierra 1500</div>
+          <div class="bcard__m"><time datetime="2025-04-10">April 10, 2025</time></div>
+        </div>
+      </a>
+      <a class="bcard rv" href="https://www.customwheeloffset.com/blogs/1892/best-suspension-mods-for-your-gmc-sierra-1500" target="_blank" rel="noopener">
+        <div class="bcard__img"><img src="images/blog-03.jpg" alt="" loading="lazy"></div>
+        <div class="bcard__body">
+          <div class="bcard__cat">Suspension</div>
+          <div class="bcard__t">Best Suspension Mods for Your GMC Sierra 1500</div>
+          <div class="bcard__m"><time datetime="2025-03-27">March 27, 2025</time></div>
+        </div>
+      </a>
+    </div>
+    <div class="blogs__more">
+      <a class="btn btn--ghost" href="https://www.customwheeloffset.com/blog" target="_blank" rel="noopener">See all blogs</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NEXT STEP ===================== -->
+<section class="sec next">
+  <div class="wrap next__in">
+    <div class="kicker kicker--p kicker--c">Your truck is next</div>
+    <h2 class="display">Start your build.</h2>
+    <p class="lede next__lede">
+      Run your truck through the fitment gallery, see every one of these parts on your exact year and trim
+      before you order, and work through the four steps in order.
+    </p>
+    <div class="trust">Build it right. <span>See it first.</span> Trust the fit.</div>
+    <div class="next__row">
+      <a class="btn btn--primary" href="https://www.customwheeloffset.com/" target="_blank" rel="noopener">Start your build at Custom Offsets</a>
+      <a class="btn btn--ghost" href="#explore">Back to the build order</a>
+    </div>
+  </div>
+  <div class="closer rv">
+    <div class="ph"><b>Closing shot</b><em>TK . the finished Sierra, full bleed</em></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <a href="https://www.customwheeloffset.com/" target="_blank" rel="noopener"><img src="images/logo.png" alt="Custom Offsets"></a>
+        <p class="foot__tag">The #1 source for custom truck wheel and tire setups. Real fitment data from real truck builds, so you see it on your truck before you buy.</p>
+        <a class="foot__phone" href="tel:9202210110">920-221-0110</a>
+        <div class="foot__social">
+          <a href="https://www.youtube.com/@CustomOffsets" target="_blank" rel="noopener" aria-label="Custom Offsets on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></g></svg></a>
+          <a href="https://www.instagram.com/customoffsets" target="_blank" rel="noopener" aria-label="Custom Offsets on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></g></svg></a>
+          <a href="https://www.facebook.com/customoffsets" target="_blank" rel="noopener" aria-label="Custom Offsets on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></g></svg></a>
+          <a href="https://www.tiktok.com/@customoffsets" target="_blank" rel="noopener" aria-label="Custom Offsets on TikTok"><svg viewBox="-32 0 512 512" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="m432.734375 112.464844c-53.742187 0-97.464844-43.722656-97.464844-97.464844 0-8.285156-6.71875-15-15-15h-80.335937c-8.285156 0-15 6.714844-15 15v329.367188c0 31.59375-25.703125 57.296874-57.300782 57.296874-31.59375 0-57.296874-25.703124-57.296874-57.296874 0-31.597657 25.703124-57.300782 57.296874-57.300782 8.285157 0 15-6.714844 15-15v-80.335937c0-8.28125-6.714843-15-15-15-92.433593 0-167.632812 75.203125-167.632812 167.636719 0 92.433593 75.199219 167.632812 167.632812 167.632812 92.433594 0 167.636719-75.199219 167.636719-167.632812v-145.792969c29.855469 15.917969 63.074219 24.226562 97.464844 24.226562 8.285156 0 15-6.714843 15-15v-80.335937c0-8.28125-6.714844-15-15-15zm-15 79.714844c-32.023437-2.664063-62.433594-13.851563-88.707031-32.75-4.566406-3.289063-10.589844-3.742188-15.601563-1.171876-5.007812 2.5625-8.15625 7.71875-8.15625 13.347657v172.761719c0 75.890624-61.746093 137.632812-137.636719 137.632812-75.890624 0-137.632812-61.742188-137.632812-137.632812 0-70.824219 53.773438-129.328126 122.632812-136.824219v50.8125c-41.015624 7.132812-72.296874 42.984375-72.296874 86.011719 0 48.136718 39.160156 87.300781 87.296874 87.300781 48.140626 0 87.300782-39.164063 87.300782-87.300781v-314.367188h51.210937c6.871094 58.320312 53.269531 104.71875 111.589844 111.589844zm0 0"/></g></svg></a>
+        </div>
+      </div>
+      <nav class="foot__cols" aria-label="Custom Offsets links">
+        <div class="foot__col">
+          <h3>Shop</h3>
+          <ul>
+            <li><a href="https://www.customwheeloffset.com/wheels" target="_blank" rel="noopener">Wheels</a></li>
+            <li><a href="https://www.customwheeloffset.com/tires" target="_blank" rel="noopener">Tires</a></li>
+            <li><a href="https://www.customwheeloffset.com/suspension" target="_blank" rel="noopener">Suspension</a></li>
+            <li><a href="https://www.customwheeloffset.com/wheel-and-tire-packages" target="_blank" rel="noopener">Wheel &amp; Tire Packages</a></li>
+            <li><a href="https://www.customwheeloffset.com/shop-by-vehicle" target="_blank" rel="noopener">Shop by Vehicle</a></li>
+          </ul>
+        </div>
+        <div class="foot__col">
+          <h3>Tools</h3>
+          <ul>
+            <li><a href="https://www.customwheeloffset.com/wheel-offset-gallery" target="_blank" rel="noopener">Offset Gallery</a></li>
+            <li><a href="https://www.customwheeloffset.com/wheel-offset-calculator" target="_blank" rel="noopener">Offset Calculator</a></li>
+            <li><a href="https://www.customwheeloffset.com/tire-size-calculator" target="_blank" rel="noopener">Tire Size Calculator</a></li>
+            <li><a href="https://www.customwheeloffset.com/what-is-wheel-offset" target="_blank" rel="noopener">What Is Offset?</a></li>
+          </ul>
+        </div>
+        <div class="foot__col">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="https://www.customwheeloffset.com/about-us" target="_blank" rel="noopener">About Us</a></li>
+            <li><a href="https://www.customwheeloffset.com/blogs" target="_blank" rel="noopener">Blog</a></li>
+            <li><a href="https://www.youtube.com/@CustomOffsets" target="_blank" rel="noopener">Videos</a></li>
+            <li><a href="https://www.customwheeloffset.com/reviews" target="_blank" rel="noopener">Reviews</a></li>
+            <li><a href="https://www.customwheeloffset.com/careers" target="_blank" rel="noopener">Careers</a></li>
+          </ul>
+        </div>
+        <div class="foot__col">
+          <h3>Support</h3>
+          <ul>
+            <li><a href="https://www.customwheeloffset.com/contact-us" target="_blank" rel="noopener">Contact Us</a></li>
+            <li><a href="https://www.customwheeloffset.com/financing" target="_blank" rel="noopener">Financing</a></li>
+            <li><a href="https://www.customwheeloffset.com/shipping-policy" target="_blank" rel="noopener">Shipping Policy</a></li>
+            <li><a href="https://www.customwheeloffset.com/returns" target="_blank" rel="noopener">Returns</a></li>
+            <li><a href="https://www.customwheeloffset.com/warranty" target="_blank" rel="noopener">Wheel &amp; Tire Warranty</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <small>
+        &copy; 2026 Custom Offsets . <a href="https://www.customwheeloffset.com/" target="_blank" rel="noopener">customwheeloffset.com</a> . <a href="tel:9202210110">920-221-0110</a><br>
+        All product names and trademarks are the property of their respective owners. Pricing shown is approximate and subject to change. Financing through Affirm subject to approval. Katapult is a lease-to-own option with its own terms.
+      </small>
+      <div class="foot__links">
+        <a href="https://www.customwheeloffset.com/terms" target="_blank" rel="noopener">Terms</a>
+        <a href="https://www.customwheeloffset.com/privacy-policy" target="_blank" rel="noopener">Privacy</a>
+        <a href="https://www.customwheeloffset.com/sitemap" target="_blank" rel="noopener">Site Map</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
