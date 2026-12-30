@@ -919,3 +919,17 @@ h2.display{font-size:var(--fs-h2);line-height:var(--lh-h2)}
   .carousel.is-first .carousel__arrow--next,.carousel.is-last .carousel__arrow--prev{grid-column:1 / -1}
 }
 @media (max-width:767px) and (prefers-reduced-motion:reduce){ .swipe-count__bar i{transition:none} }
+
+/* ============================================================
+   PHONE: build-story photo as a taller background (2026-12-30)
+   At phone width the 16:9 photo was only ~220px tall and sat under the
+   section's solid top fade, so it never showed. Here it fills the first
+   560px, cropped on the truck, under a lighter wash that darkens to solid
+   before the body copy so the text keeps its contrast. Desktop unchanged.
+   ============================================================ */
+@media (max-width:767px){
+  .story__bg img{left:0;transform:none;width:100%;height:560px;max-width:none;object-fit:cover;object-position:62% 40%;opacity:.62}
+  .story__bg::after{background:linear-gradient(180deg,rgba(10,10,11,.86) 0,rgba(10,10,11,.82) 95px,rgba(10,10,11,.5) 150px,rgba(10,10,11,.68) 250px,rgba(10,10,11,.9) 330px,var(--ink) 560px)}
+  /* soft dark halo keeps the small copy readable where it sits over the bright shop walls */
+  #story .kicker,#story .byline,#story .story__by,#story .wrap p{text-shadow:0 0 2px rgba(10,10,11,.95),0 0 8px rgba(10,10,11,.9),0 0 16px rgba(10,10,11,.8)}
+}
