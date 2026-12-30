@@ -370,25 +370,15 @@ document.addEventListener('DOMContentLoaded', function () {
       leads.forEach(function(l, n){ l.classList.toggle('on', n === i); });
       parts.forEach(function(pt){ pt.classList.toggle('on', +pt.getAttribute('data-part') === i); });
       ['tpHole','tpRing'].forEach(function(id){ var c = el(id); if (!c) return; c.setAttribute('cx', TP[i].x); c.setAttribute('cy', TP[i].y); c.setAttribute('r', TP[i].r); });
+      fill(i);
+      el('tpPrev').disabled = i === 0;
+      el('tpNext').disabled = i === TP.length - 1;
+      if (user) setZoom(true);
+    }
+    /* card copy + product for part i. Per-part videos were taken out of the card (team feedback 2026-12-30):
+       TP_VIDEO above is kept, unused, in case they come back. */
+    function fill(i){
       var s = steps[i];
-      // clip: copy the step's own clip (placeholder today, footage once it's swapped in)
-      var src = s.querySelector('.step__vis'), box = el('tpClip'), yt = ytId(TP_VIDEO[i]);
-      [].forEach.call(box.querySelectorAll('video'), function(v){ v.pause(); });
-      if (yt) {
-        // click-to-play: only the thumbnail loads until someone presses play
-        var lbl = 'Watch on the truck: part ' + pad(i + 1) + ', ' + name(i) + ', video';
-        box.innerHTML = '<div class="clip tp__yt"><img class="tp__ytimg" src="https://i.ytimg.com/vi/' + yt + '/maxresdefault.jpg" alt="">' +
-          '<span class="clip__tag">Part ' + pad(i + 1) + '</span>' +
-          '<button class="clip__play" type="button" aria-label="' + lbl + '"><span class="clip__btn" aria-hidden="true"></span><span class="clip__lbl">Watch on the truck</span></button></div>';
-        var c = box.firstChild;
-        c.querySelector('.clip__play').addEventListener('click', function(){
-          c.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&rel=0&playsinline=1" title="' + name(i) + ' video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-        });
-      } else {
-        box.innerHTML = src ? src.innerHTML.replace(/<!--[\s\S]*?-->/g, '') : '';
-      }
-      var cv = box.querySelector('video'), cb = box.querySelector('.clip__play');
-      if (cv && cb) cb.addEventListener('click', function(){ cv.controls = true; cb.hidden = true; cv.play(); });
       // exact part: the product card tagged with this step
       var pc = document.querySelector('.pcard[data-step="' + (i + 1) + '"]');
       el('tpBuy').hidden = !pc; el('tpNoBuy').hidden = !!pc;
@@ -404,15 +394,25 @@ document.addEventListener('DOMContentLoaded', function () {
       el('tpK').textContent = s.querySelector('.step__k').textContent.trim();
       el('tpH').innerHTML = s.querySelector('.step__h').innerHTML;
       el('tpP').innerHTML = [].map.call(s.querySelectorAll('.step__p'), function(p){ return '<p>' + p.innerHTML + '</p>'; }).join('');
-      el('tpPrev').disabled = i === 0;
-      el('tpNext').disabled = i === TP.length - 1;
-      if (user) setZoom(true);
     }
+    /* one size for every part: fill the card with each part in turn, keep the tallest as its min-height,
+       so the card and Previous / Next never move as you step through. Re-measured on resize. */
+    var card = el('tpCard'), sizeT;
+    function sizeCard(){
+      card.style.minHeight = '';
+      var max = 0;
+      for (var k = 0; k < TP.length; k++) { fill(k); max = Math.max(max, card.offsetHeight); }
+      fill(cur);
+      card.style.minHeight = max + 'px';
+    }
+    window.addEventListener('resize', function(){ clearTimeout(sizeT); sizeT = setTimeout(sizeCard, 150); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeCard);
     el('tpPrev').addEventListener('click', function(){ if (cur > 0) pick(cur - 1, true); });
     el('tpNext').addEventListener('click', function(){ if (cur < TP.length - 1) pick(cur + 1, true); });
     el('tpReset').addEventListener('click', function(){ setZoom(false); });
     desk.addEventListener('change', function(){ setZoom(false); });
     pick(0, false);
+    sizeCard();
   })();
 
   /* ============ REVEAL ============ */
