@@ -376,7 +376,7 @@ document.addEventListener('DOMContentLoaded', function () {
       [].forEach.call(box.querySelectorAll('video'), function(v){ v.pause(); });
       if (yt) {
         // click-to-play: only the thumbnail loads until someone presses play
-        var lbl = 'Play the part ' + pad(i + 1) + ' video: ' + name(i);
+        var lbl = 'Watch on the truck: part ' + pad(i + 1) + ', ' + name(i) + ', video';
         box.innerHTML = '<div class="clip tp__yt"><img class="tp__ytimg" src="https://i.ytimg.com/vi/' + yt + '/maxresdefault.jpg" alt="">' +
           '<span class="clip__tag">Part ' + pad(i + 1) + '</span>' +
           '<button class="clip__play" type="button" aria-label="' + lbl + '"><span class="clip__btn" aria-hidden="true"></span><span class="clip__lbl">Watch on the truck</span></button></div>';

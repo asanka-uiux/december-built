@@ -933,3 +933,23 @@ h2.display{font-size:var(--fs-h2);line-height:var(--lh-h2)}
   .story__bg::after{background:linear-gradient(180deg,var(--ink) 0,rgba(10,10,11,.72) 120px,rgba(10,10,11,.72) calc(100% - 120px),var(--ink) 100%)}
   #story .kicker,#story .byline,#story .story__by,#story .wrap p,#story .wrap li{text-shadow:0 0 2px rgba(10,10,11,.95),0 0 8px rgba(10,10,11,.9),0 0 16px rgba(10,10,11,.8)}
 }
+
+/* ============================================================
+   A11Y: hero copy contrast (2026-12-30, WCAG 1.4.3). The foggy hero photo is
+   bright behind the headline and intro, so the wash is deeper where the copy
+   sits: across the full width on phones, and a stronger left-hand fade on
+   tablet/desktop. The truck on the right stays bright.
+   ============================================================ */
+.hero__bg::after{background:linear-gradient(to top,var(--ink) 2%,rgba(10,10,11,.86) 24%,rgba(10,10,11,.82) 58%,rgba(10,10,11,.8) 86%,rgba(10,10,11,.8) 100%)}
+/* tablet: the copy spans most of the width and crosses the truck, so keep the even wash */
+@media (min-width:768px) and (max-width:1023px){
+  .hero__bg::after{background:linear-gradient(to top,var(--ink) 2%,rgba(10,10,11,.86) 24%,rgba(10,10,11,.82) 58%,rgba(10,10,11,.8) 86%,rgba(10,10,11,.8) 100%)}
+}
+/* desktop: deep fade on the left where the copy sits; the paragraph stops short of the truck */
+@media (min-width:1024px){
+  .hero__bg::after{background:linear-gradient(to top,var(--ink) 2%,rgba(10,10,11,.62) 20%,rgba(10,10,11,.18) 46%,rgba(10,10,11,.08) 76%,rgba(10,10,11,.26) 100%),
+    linear-gradient(to right,rgba(10,10,11,.88) 0,rgba(10,10,11,.82) 32%,rgba(10,10,11,.55) 44%,rgba(10,10,11,.02) 62%)}
+  .hero__sub{max-width:min(58ch,44vw)}
+}
+/* hero label separator dot: lighter red so it clears 4.5:1 on the hero photo */
+.stamp b{color:#FF7A86}
