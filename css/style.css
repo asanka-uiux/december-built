@@ -950,7 +950,9 @@ h2.display{font-size:var(--fs-h2);line-height:var(--lh-h2)}
 /* hero label separator dot: lighter red so it clears 4.5:1 on the hero photo */
 .stamp b{color:#FF7A86}
 
-/* explorer: part 01 fitment-gallery box (same frame as a product box, icon in place of the photo) */
-.tp__fiticon{background:rgba(206,17,38,.12);border:1px solid rgba(255,32,54,.35);color:#FF858E}
-.tp__fiticon svg{width:56%;height:56%}
-.tp__fitp{font-size:.82rem;color:var(--muted);line-height:1.45;margin-top:4px}
+/* explorer: part 01 has no product, so the box shows the trim work (photo + caption) */
+.tp__trim{margin:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel)}
+.tp__trim[hidden]{display:none}
+.tp__trim img{display:block;width:100%;height:180px;object-fit:cover;object-position:72% 26%}
+.tp__trim figcaption{font-size:.82rem;color:var(--muted);line-height:1.45;padding:10px 14px 12px}
+@media (min-width:1024px){ .tp__trim img{height:170px} }

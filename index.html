@@ -437,18 +437,11 @@
             <a class="tp__buybtn" id="tpBuyBtn" href="#" target="_blank" rel="noopener">Buy this product</a>
           </div>
         </div>
-        <!-- Part 01 has no product: point to the CO fitment gallery instead (filtered to the 2015 Sierra 1500, sorted by how much each build rubs). -->
-        <div class="tp__buy tp__fit" id="tpNoBuy" hidden>
-          <span class="tp__buyimg tp__fiticon" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="27" r="14"/><circle cx="24" cy="27" r="6"/><path d="M8 16a18 18 0 0 1 32 0" stroke-dasharray="3 4"/><path d="M24 21v-3M24 36v-3M18 27h-3M33 27h-3"/></svg>
-          </span>
-          <div class="tp__buyinfo">
-            <div class="tp__buybrand">CO Wheel Offset Gallery</div>
-            <div class="tp__buyname">Will your setup rub?</div>
-            <p class="tp__fitp">See real 2015 Sierra 1500 builds on bigger wheels and tires, and how much trimming each one needed.</p>
-            <a class="tp__buybtn" href="https://www.customwheeloffset.com/wheel-offset-gallery?make=GMC&amp;model=Sierra+1500&amp;year=2015" target="_blank" rel="noopener" aria-label="See Sierra fitments in the CO Wheel Offset Gallery (opens in a new tab)">See Sierra fitments</a>
-          </div>
-        </div>
+        <!-- Part 01 has no product: show the trim work instead. -->
+        <figure class="tp__trim" id="tpNoBuy" hidden>
+          <img src="images/trimming.webp" alt="The Sierra's front wheel well after trimming, with the 33 inch tire tucked inside the fender" width="662" height="686" loading="lazy">
+          <figcaption>Shop work, nothing to buy. The front wheel well after trimming, with room for the 33s.</figcaption>
+        </figure>
       </div>
       <div class="tp__nav">
         <button class="tp__btn" type="button" id="tpPrev">&larr; Previous</button>
