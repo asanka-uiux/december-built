@@ -293,7 +293,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var TP = [  // x/y = dot on the photo, lx/ly = desktop label, r = spotlight radius (viewBox units). Placed on sierra-side.webp (2026-12-29)
       { x:862, y:304, lx:880, ly:470, r:50 }, // 01 trimming: front wheel-arch leading edge
       { x:822, y:371, lx:745, ly:470, r:74 }, // 02 wheels & tires: front wheel
-      { x:657, y:201, lx:650, ly:34, r:50 }, // 03 tuner: dash, through the front window
+      { x:657, y:201, lx:650, ly:34, r:50 }, // 03 monitor: dash, through the front window
       { x:134, y:352, lx:195, ly:470, r:36 }, // 04 exhaust: tip
       { x:830, y:233, lx:820, ly:34, r:58 }, // 05 intake: under the hood
       { x:920, y:246, lx:950, ly:34, r:40 }, // 06 lights: headlight
@@ -308,7 +308,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var TP_VIDEO = [
       'https://www.youtube.com/watch?v=aPNH17aiNTk', // 01 trimming        (placeholder: same video on every step for now)
       'https://www.youtube.com/watch?v=aPNH17aiNTk', // 02 wheels & tires
-      'https://www.youtube.com/watch?v=aPNH17aiNTk', // 03 tuner
+      'https://www.youtube.com/watch?v=aPNH17aiNTk', // 03 monitor
       'https://www.youtube.com/watch?v=aPNH17aiNTk', // 04 exhaust
       'https://www.youtube.com/watch?v=aPNH17aiNTk', // 05 intake
       'https://www.youtube.com/watch?v=aPNH17aiNTk', // 06 lights
@@ -376,9 +376,9 @@ document.addEventListener('DOMContentLoaded', function () {
       [].forEach.call(box.querySelectorAll('video'), function(v){ v.pause(); });
       if (yt) {
         // click-to-play: only the thumbnail loads until someone presses play
-        var lbl = 'Play the step ' + pad(i + 1) + ' video: ' + name(i);
+        var lbl = 'Play the part ' + pad(i + 1) + ' video: ' + name(i);
         box.innerHTML = '<div class="clip tp__yt"><img class="tp__ytimg" src="https://i.ytimg.com/vi/' + yt + '/maxresdefault.jpg" alt="">' +
-          '<span class="clip__tag">Step ' + pad(i + 1) + '</span>' +
+          '<span class="clip__tag">Part ' + pad(i + 1) + '</span>' +
           '<button class="clip__play" type="button" aria-label="' + lbl + '"><span class="clip__btn" aria-hidden="true"></span><span class="clip__lbl">Watch on the truck</span></button></div>';
         var c = box.firstChild;
         c.querySelector('.clip__play').addEventListener('click', function(){
