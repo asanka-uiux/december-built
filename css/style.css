@@ -181,13 +181,15 @@ h2.display{font-size:var(--fs-h2);line-height:var(--lh-h2)}
 .prose p strong{color:var(--text);font-weight:600}
 .prose a{color:var(--red-hot);text-decoration:none;border-bottom:1px solid rgba(255,32,54,.4)}
 .prose a:hover{color:#fff;border-color:#fff}
-/* shop photo behind the build story, held well back so the prose still leads */
-#story{overflow:hidden}
+/* shop photo behind the build story: pinned to the screen (sticky) while the prose scrolls over it.
+   sticky, not background-attachment:fixed, because iOS ignores fixed backgrounds.
+   overflow:clip (not hidden) so the section still clips without becoming a scroll container,
+   which would stop the sticky photo from pinning. */
+#story{overflow:hidden;overflow:clip}
 .story__bg{position:absolute;inset:0;z-index:0;pointer-events:none}
-.story__bg img{position:absolute;top:0;left:50%;transform:translateX(-50%);width:104%;height:auto;opacity:.52;display:block;
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 38%,rgba(0,0,0,.45) 72%,transparent 96%);
-  mask-image:linear-gradient(180deg,#000 0%,#000 38%,rgba(0,0,0,.45) 72%,transparent 96%)}
-.story__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink) 0%,rgba(10,10,11,.52) 16%,rgba(10,10,11,.62) 84%,var(--ink) 100%),linear-gradient(90deg,rgba(10,10,11,.78),rgba(10,10,11,.12) 64%)}
+.story__bg img{position:sticky;top:var(--navh);display:block;width:100%;max-width:none;
+  height:calc(100vh - var(--navh));height:calc(100svh - var(--navh));object-fit:cover;object-position:60% 45%;opacity:.5}
+.story__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink) 0,rgba(10,10,11,.6) 160px,rgba(10,10,11,.6) calc(100% - 160px),var(--ink) 100%),linear-gradient(90deg,rgba(10,10,11,.78),rgba(10,10,11,.12) 64%)}
 #story .wrap{position:relative;z-index:2}
 
 /* ---------- faq ---------- */
@@ -921,15 +923,13 @@ h2.display{font-size:var(--fs-h2);line-height:var(--lh-h2)}
 @media (max-width:767px) and (prefers-reduced-motion:reduce){ .swipe-count__bar i{transition:none} }
 
 /* ============================================================
-   PHONE: build-story photo as a taller background (2026-12-30)
-   At phone width the 16:9 photo was only ~220px tall and sat under the
-   section's solid top fade, so it never showed. Here it fills the first
-   560px, cropped on the truck, under a lighter wash that darkens to solid
-   before the body copy so the text keeps its contrast. Desktop unchanged.
+   PHONE: build-story photo (2026-12-30). The photo is pinned behind the whole
+   story (see the story rules above); on a phone the copy runs full width,
+   so the wash is even instead of darkening from the left, and the small
+   copy gets a soft dark halo for contrast over the bright shop walls.
    ============================================================ */
 @media (max-width:767px){
-  .story__bg img{left:0;transform:none;width:100%;height:560px;max-width:none;object-fit:cover;object-position:62% 40%;opacity:.62}
-  .story__bg::after{background:linear-gradient(180deg,rgba(10,10,11,.86) 0,rgba(10,10,11,.82) 95px,rgba(10,10,11,.5) 150px,rgba(10,10,11,.68) 250px,rgba(10,10,11,.9) 330px,var(--ink) 560px)}
-  /* soft dark halo keeps the small copy readable where it sits over the bright shop walls */
-  #story .kicker,#story .byline,#story .story__by,#story .wrap p{text-shadow:0 0 2px rgba(10,10,11,.95),0 0 8px rgba(10,10,11,.9),0 0 16px rgba(10,10,11,.8)}
+  .story__bg img{object-position:62% 40%}
+  .story__bg::after{background:linear-gradient(180deg,var(--ink) 0,rgba(10,10,11,.72) 120px,rgba(10,10,11,.72) calc(100% - 120px),var(--ink) 100%)}
+  #story .kicker,#story .byline,#story .story__by,#story .wrap p,#story .wrap li{text-shadow:0 0 2px rgba(10,10,11,.95),0 0 8px rgba(10,10,11,.9),0 0 16px rgba(10,10,11,.8)}
 }
