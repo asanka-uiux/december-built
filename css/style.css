@@ -424,7 +424,9 @@ h2.display{font-size:var(--fs-h2);line-height:var(--lh-h2)}
   }
 
   /* wide box: the whole rig fits, so centre the plate */
-  .hero__bg img{object-position:50% 52%}
+  /* hero-sierra.webp: the truck sits mid-frame, so draw the photo wider than the hero (anchored left)
+     to land the truck at ~50-95% across, beside the copy instead of behind it */
+  .hero__bg img{width:145%;max-width:none;object-position:0 63%}
 
   .jump__in{justify-content:space-between}
 
